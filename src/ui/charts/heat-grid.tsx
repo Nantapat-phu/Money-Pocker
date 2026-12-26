@@ -12,7 +12,7 @@ const STEPS: Record<string, number> = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -
 
 export const useEntryCount = () => {
   const { t } = useI18n()
-  return (n: number) => (n === 0 ? t('Nothing logged') : n === 1 ? t('1 entry') : t('{n} entries', { n }))
+  return (n: number) => (n === 0 ? t('Nothing logged') : n === 1 ? t('1 transaction') : t('{n} transactions', { n }))
 }
 
 type Props = { days: { day: Day; count: number; isNoSpend?: boolean }[]; /** Leaves out the days before it. */ from?: Day }
@@ -50,7 +50,7 @@ export function HeatGrid({ days, from = '' }: Props) {
 
   return (
     <div className="heat-scroll" ref={scroller}>
-      <div className="heat" style={{ '--weeks': weeks }} role="group" aria-label={t('Entries on each day')} onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(null)}>
+      <div className="heat" style={{ '--weeks': weeks }} role="group" aria-label={t('Transactions on each day')} onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(null)}>
         <div className="heat-months" aria-hidden>
           {Array.from({ length: weeks }, (_, i) => <span key={i}>{monthOver(i)}</span>)}
         </div>

@@ -100,7 +100,7 @@ export function ShareDialog({ period, onClose }: { period: Period; onClose: () =
               <button type="button" className="button" onClick={() => setLeftOut(chosen ? drawn!.pictures.map(({ name }) => name) : [])}>{chosen ? t('Choose none') : t('Choose all')}</button>
             </div>
           )}
-          <p className="hint">{t('Your name and photo are on every picture. Names and notes of entries never are. The pictures are made on this device, so nobody sees them until you send them.')}</p>
+          <p className="hint">{t('Your name and photo are on every picture. Names and notes of transactions never are. The pictures are made on this device, so nobody sees them until you send them.')}</p>
           <FormError>{problem === 'making' ? t('The pictures could not be made. Check your connection.') : problem ? t('The pictures could not be sent. Try again, or save them first.') : undefined}</FormError>
           <div className="form-end">
             <button type="button" className="button" onClick={close}>{t('Cancel')}</button>

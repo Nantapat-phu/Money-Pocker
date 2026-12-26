@@ -49,10 +49,10 @@ function EditPlain({ entry, ...rest }: Props) {
       entry={entry}
       command="editEntry"
       input={{ ...form, opened: entry, kind: entry.kind, name: name.value, day: entry.happened_on }}
-      title={isTransfer ? t('Edit this transfer') : t('Edit this entry')}
+      title={isTransfer ? t('Edit this transfer') : t('Edit this transaction')}
       message={isTransfer ? t('Both account balances change. It is not counted as spending.') : t('Your balance and every page follow.')}
       more={isChanged ? t('Save this first to change the date or type.') : <Link href={`${base}/add?edit=${entry.id}`}>{t('Change the date or type')}</Link>}
-      deleteLabel={t('Delete entry')}
+      deleteLabel={t('Delete transaction')}
     >
       <Field label={t('Item name')} value={name.text} maxLength={NAME_LENGTH} onChange={(e) => name.setText(e.target.value)} />
       {!isTransfer && (
@@ -75,7 +75,7 @@ function EditAdjustment({ entry, ...rest }: Props) {
   const [accountId, setAccountId] = useState(entry.account_id)
   const [note, setNote] = useState(entry.note ?? '')
   return (
-    <LineForm {...rest} entry={entry} command="editAdjustment" input={{ opened: entry, name: name.value, amount, accountId, note }} title={t('Edit this entry')} message={t('Your balance changes. It is not counted as income or spending.')} deleteLabel={t('Delete entry')}>
+    <LineForm {...rest} entry={entry} command="editAdjustment" input={{ opened: entry, name: name.value, amount, accountId, note }} title={t('Edit this transaction')} message={t('Your balance changes. It is not counted as income or spending.')} deleteLabel={t('Delete transaction')}>
       <Field label={t('Item name')} value={name.text} maxLength={NAME_LENGTH} onChange={(e) => name.setText(e.target.value)} />
       <AmountField value={amount} onChange={setAmount} />
       <AccountField keepsFirst label={t('Account')} value={accountId} onChange={setAccountId} />
@@ -99,7 +99,7 @@ function EditLoan({ entry, state: { loan, total, left, repayments }, ...rest }: 
       input={{ ...form, opened: loan, start: entry }}
       title={isLent ? t('Edit money you lent') : t('Edit money you borrowed')}
       message={t('Borrow and lend changes too. {amount} will be left to pay back.', { amount: bahtOf(Math.max(0, typedAmount(form.amount) - (total - left))) })}
-      deleteLabel={repayments.length ? t('Delete loan and its repayments') : t('Delete entry')}
+      deleteLabel={repayments.length ? t('Delete loan and its repayments') : t('Delete transaction')}
     >
       {!isShare(loan) && (
         <>
@@ -127,7 +127,7 @@ function EditRepayment({ entry, state: { loan, left }, ...rest }: LoanProps) {
       input={{ opened: entry, amount, accountId, note }}
       title={t('Edit this repayment')}
       message={t('Borrow and lend changes too. {amount} will be left to pay back.', { amount: bahtOf(Math.max(0, left + entry.amount - typedAmount(amount))) })}
-      deleteLabel={t('Delete entry')}
+      deleteLabel={t('Delete transaction')}
     >
       <AmountField value={amount} onChange={setAmount} />
       <AccountField keepsFirst label={loan.direction === 'lent' ? t('Received in') : t('Paid from')} value={accountId} onChange={setAccountId} />

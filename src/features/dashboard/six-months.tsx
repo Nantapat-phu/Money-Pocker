@@ -34,7 +34,7 @@ export function SixMonths() {
             <p>{t('The change is the middle one of the changes between every two months, so one unusual month does not decide it.')}</p>
           </HowTitle>
           <p className="sub">
-            {!trend ? t('The trend needs entries from at least 3 months.') : trend.direction === 'steady' ? t('About the same every month.') : trend.direction === 'up' ? t('About {amount} more each month.', { amount: baht(trend.change) }) : t('About {amount} less each month.', { amount: baht(-trend.change) })}
+            {!trend ? t('The trend needs transactions from at least 3 months.') : trend.direction === 'steady' ? t('About the same every month.') : trend.direction === 'up' ? t('About {amount} more each month.', { amount: baht(trend.change) }) : t('About {amount} less each month.', { amount: baht(-trend.change) })}
           </p>
         </div>
         {trend && trend.direction !== 'steady' && <span className={`pill is-${trend.direction}`}>{t(DIRECTION_NAMES[trend.direction])}</span>}

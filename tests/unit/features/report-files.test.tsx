@@ -65,7 +65,7 @@ describe('Excel', () => {
     expect(sheet!.data[1]![1]).toBe(th.Food)
     const table = tableIn(sheet!.data as never)!
     const rows = readRows({ ledger: lunch, today: TODAY, table, fields: guessFields(table), plainKind: 'expense', accountFor: {}, chosen: {}, nameOf: (text) => (text === th.Food ? 'Food' : text) })
-    expect(rows[0]!.problem?.message).toBe('Already in your entries.')
+    expect(rows[0]!.problem?.message).toBe('Already in your transactions.')
   })
 })
 

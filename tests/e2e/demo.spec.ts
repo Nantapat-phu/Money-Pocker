@@ -12,11 +12,11 @@ test('AUT-10 the demo never talks to the database', async ({ page, baseURL }) =>
   await page.getByLabel('Item name').fill('Iced tea')
   await page.getByRole('button', { name: 'Save transaction' }).click()
   await page.getByRole('link', { name: 'Transactions', exact: true }).first().click()
-  await expect(page.locator('.list-pages')).toContainText('of 58 entries')
+  await expect(page.locator('.list-pages')).toContainText('of 58 transactions')
 
   await page.getByRole('button', { name: /^Edit Iced tea/ }).first().click()
   await page.getByLabel('Item name').fill('Iced lemon tea')
-  await page.getByRole('button', { name: 'Save entry' }).click()
+  await page.getByRole('button', { name: 'Save transaction' }).click()
   await expect(page.getByText('Iced lemon tea').first()).toBeVisible()
 
   await page.getByRole('button', { name: 'Export', exact: true }).click()
@@ -24,8 +24,8 @@ test('AUT-10 the demo never talks to the database', async ({ page, baseURL }) =>
 
   await page.getByRole('link', { name: 'Import', exact: true }).first().click()
   await page.locator('input[type=file]').setInputFiles({ name: 'my-money.csv', mimeType: 'text/csv', buffer: readFileSync('tests/fixtures/my-money.csv') })
-  await page.getByRole('button', { name: 'Import 6 entries' }).click()
-  await expect(page.getByRole('heading', { name: 'Imported 6 entries. Please check them yourself.' })).toBeVisible()
+  await page.getByRole('button', { name: 'Import 6 transactions' }).click()
+  await expect(page.getByRole('heading', { name: 'Imported 6 transactions. Please check them yourself.' })).toBeVisible()
   expect(saving).toEqual([])
 })
 
@@ -35,7 +35,7 @@ for (const day of ['2026-11-01', '2026-11-30', '2027-02-28'])
     for (const section of ['overview', 'insights', 'goals', 'upcoming']) {
       await openDemo(page, section)
       // what a card says when it has too little to show
-      const empty = /Nothing to compare|second month of entries|No cards|Nothing is due|on wants yet|No goal yet|Log something you want|No spending/
+      const empty = /Nothing to compare|second month of transactions|No cards|Nothing is due|on wants yet|No goal yet|Log something you want|No spending/
       await expect(page.locator('main')).not.toContainText(empty)
       await expect(page.locator('main').getByRole('heading').nth(2)).toBeVisible()
     }

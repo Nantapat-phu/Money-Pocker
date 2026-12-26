@@ -30,9 +30,9 @@ export function WantsCard({ now, period, isNow }: ShownMonth) {
 
   return (
     <section id="where-to-cut" tabIndex={-1} className="card is-roomy wants-card" style={{ '--span': 5 }}>
-      <div className="row"><HowTitle title={t('Where to cut')}>
+      <div className="row"><HowTitle title={isNow ? t('Wants this month') : t('Wants in {month}', say)}>
           <p>{t('What you spent on each want in {month}, next to its limit. The mark gets a colour from 80% of it.', say)}</p>
-          {isNow && now.daysLeft > 0 && <p>{now.method === 'ml' ? t('For the rest of the month ML looks at the days on which you usually spend more, such as weekends and after payday.') : t('The rest of the month goes on at your daily average, and payments still due are added.')}</p>}
+          {isNow && now.daysLeft > 0 && <p>{now.method === 'ml' ? t('For the rest of the month the forecast looks at the days on which you usually spend more, such as weekends and after payday.') : t('The rest of the month goes on at your daily average, and payments still due are added.')}</p>}
         </HowTitle><Link href={`${base}/goals`}>{t('All limits')}</Link></div>
       <p className="sub">
         {!wants.length ? t('Nothing spent on wants yet.') : !over.length ? t('No want is past its limit.') : over.length === 1 ? t('{category} is the only want past its limit.', { category: tName(over[0]!.category.name) }) : t('{n} wants are past their limits.', { n: over.length })}
@@ -52,9 +52,9 @@ export function WantsCard({ now, period, isNow }: ShownMonth) {
         <p className="sub note">
           {isNow ? (hasLimits ? t('Wants are at {spent} of {limit}.', say) : t('Wants are at {spent}.', say)) : hasLimits ? t('Wants came to {spent} of {limit} in {month}.', say) : t('Wants came to {spent} in {month}.', say)}{' '}
           {isNow && now.daysLeft > 0 && (now.method === 'ml'
-            ? t('ML expects {amount} by {day}, from {days} days of entries.', forecast)
+            ? t('The forecast is {amount} by {day}, from {days} days of transactions.', forecast)
             : t('Your daily average takes them to {amount} by {day}.', forecast))}{' '}
-          {isNow && now.daysLeft > 0 && now.method === 'formula' && now.daysOfData <= ENOUGH_DAYS && t('With 60 days of entries ML works it out, which is more exact.')}
+          {isNow && now.daysLeft > 0 && now.method === 'formula' && now.daysOfData <= ENOUGH_DAYS && t('With 60 days of transactions the forecast is more exact.')}
         </p>
       )}
       {ledger.transactions.length > 0 && <p className="wants-free"><b>{t('{n} of {count} days', { n: daysWithoutWants, count: days })}</b> <span className="sub note">{t('with no wants')}</span></p>}

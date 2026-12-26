@@ -19,7 +19,7 @@ export function RealBalances({ batchId, entries }: { batchId: number; entries: T
   return (
     <section className="card">
       <h2>{t('Is this what you really have?')}</h2>
-      <p className="sub note">{t('Money from before the first entry is not in the file. Check with your bank and put it right here.')}</p>
+      <p className="sub note">{t('Money from before the first transaction is not in the file. Check with your bank and put it right here.')}</p>
       <ul className="lines import-real">
         {accounts.map(({ id, name }) => (
           <li key={id}>

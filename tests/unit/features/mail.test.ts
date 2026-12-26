@@ -174,7 +174,7 @@ describe('summary', () => {
     for (const time of ['20:55', '21:00', '21:05']) await eveningRound(tools(at('2026-11-22', time)))
     expect(posts.map((p) => p.subject)).toEqual(['Your money today, Sunday 22 November'])
     const text = textOf(posts[0]!.html)
-    for (const part of ['You logged 3 entries on Sunday 22 November.', '฿224', 'Transport, Everyday', '฿114', '฿9,499', '1 to 22 November', '฿838', 'Goal ฿1,000', '฿162 more and you reach your saving goal.']) expect(text).toContain(part)
+    for (const part of ['You logged 3 transactions on Sunday 22 November.', '฿224', 'Transport, Everyday', '฿114', '฿9,499', '1 to 22 November', '฿838', 'Goal ฿1,000', '฿162 more and you reach your saving goal.']) expect(text).toContain(part)
   })
   test('NOT-33 a time in the night is about the day that ended', async () => {
     const { posts, tools } = postOffice({ pocker: with_({ ...only, summary_at: '00:15:00' }) })
@@ -248,7 +248,7 @@ describe('backup', () => {
     const { posts, tools } = postOffice({ pocker: with_({ ...only, backup_every: 1 }), empty: with_({ ...only, backup_every: 1 }, { transactions: [], bills: [], loans: [] }) })
     await dailyRound(tools(at('2027-01-01', '19:00')))
     expect(posts.map((p) => [p.to, p.subject])).toEqual([['pocker@example.com', 'Your Money Pocker backup']])
-    expect(textOf(posts[0]!.html)).toContain(`all ${nov.transactions.length} entries, from 1 November 2026 to 22 November 2026`)
+    expect(textOf(posts[0]!.html)).toContain(`all ${nov.transactions.length} transactions, from 1 November 2026 to 22 November 2026`)
     expect(textOf(posts[0]!.html)).toContain('Import can read spending and income back into the site, up to 5,000 rows at a time.')
     const [file] = posts[0]!.attachments!
     expect(file!.filename).toBe('money-pocker-backup-2027-01-01.xlsx')

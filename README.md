@@ -22,9 +22,9 @@
   <a href="docs/README.md">Docs</a>
 </p>
 
-It is Sunday evening, 22 November. Fifty-seven entries have been logged this month: lunches, bus fares, the rent, a pair of shoes. Nothing is missing from the list. The list still can't say if there will be money left on the 30th.
+It is Sunday evening, 22 November. Fifty-seven transactions have been logged this month: lunches, bus fares, the rent, a pair of shoes. Nothing is missing from the list. The list still can't say if there will be money left on the 30th.
 
-That is the gap Money Pocker fills. It is a personal finance site for people who log what they spend and still end the month with nothing saved. It reads the same entries and answers the question while there are eight days left to do something about it:
+That is the gap Money Pocker fills. It is a personal finance site for people who log what they spend and still end the month with nothing saved. It reads the same transactions and answers the question while there are eight days left to do something about it:
 
 > You can spend ฿245 a day until 30 November and still save your ฿1,000.
 
@@ -62,7 +62,7 @@ Logging has to be quicker than forgetting. In Quick add, one line is enough:
 
 The site reads the name, the amount, the day and the account, then picks a category from how you logged it before. It reads Thai too, so `กาแฟ 65 เมื่อวาน` works the same way.
 
-Months of old entries can come in from Excel or CSV. The file is read on your own device. Every row is shown before anything is saved, and one button takes the whole import back.
+Months of old transactions can come in from Excel or CSV. The file is read on your own device. Every row is shown before anything is saved, and one button takes the whole import back.
 
 <br clear="right">
 
@@ -124,7 +124,7 @@ Both are trained with scikit-learn in this repository, and no outside AI service
 |---|---|---|
 | What it does | Expects how much will still go to wants this month | Suggests a category for a new name |
 | How | A ridge regression for each user, taught again every night with that user's daily totals | How the user logged the name before, then a word list, then a model that runs in the browser |
-| When it stays quiet | Under 60 days of entries, or when the plain daily average was closer on days already over | When it is not sure enough |
+| When it stays quiet | Under 60 days of transactions, or when the plain daily average was closer on days already over | When it is not sure enough |
 | Result | Checked against each user's own past days every night | On 66 names it had not seen: 38 right, 2 wrong, no guess for 26 |
 
 An empty field is easier to fix than a wrong one, so the category model is allowed to say nothing.
@@ -174,7 +174,7 @@ Each step had to answer something before the next one could start.
 6. **Code.** One pull request at a time, each starting from a failing test.
 7. **Use.** Trying the finished site changed it again. The first Overview answered so many questions that none stood out, so the analysis moved to a page of its own, Insights.
 
-There are 571 test cases now. The ones added later are there because somebody found something, and each was written before its fix. [Read them](docs/test-cases/README.md).
+There are 574 test cases now. The ones added later are there because somebody found something, and each was written before its fix. [Read them](docs/test-cases/README.md).
 
 ## Around the repository
 

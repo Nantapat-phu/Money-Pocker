@@ -25,7 +25,7 @@ export function UndoImport({ batch, count, onUndone }: Props) {
         <Dialog title={t('Undo the import?')} onClose={() => setAsking(false)}>
           {(close) => (
             <>
-              <p className="sub">{count === 1 ? t('The entry from {file} is deleted, also if you changed it.', { file: batch.file_name }) : t('All {count} entries from {file} are deleted, also the ones you changed.', { count: countOf(count), file: batch.file_name })} {isAdjusted && `${t('The balances you put right here go back too.')} `}{t('Everything else stays.')}</p>
+              <p className="sub">{count === 1 ? t('The transaction from {file} is deleted, also if you changed it.', { file: batch.file_name }) : t('All {count} transactions from {file} are deleted, also the ones you changed.', { count: countOf(count), file: batch.file_name })} {isAdjusted && `${t('The balances you put right here go back too.')} `}{t('Everything else stays.')}</p>
               <FormError>{problem()}</FormError>
               <div className="form-end">
                 <button type="button" className="button" onClick={close} autoFocus>{t('Cancel')}</button>

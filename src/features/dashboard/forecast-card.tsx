@@ -48,7 +48,7 @@ export function ForecastCard({ now, period, entries, isNow, onNow }: ShownMonth 
           ...(isNow ? [[t('Wants still expected'), baht(-parts.wants)], [t('Needs still expected'), baht(-parts.needs)]] as const : []),
           [title, baht(parts.saving)],
         ]} />
-        {isNow && daysLeft > 0 && <p>{now.method === 'ml' ? t('ML works out the wants from your own entries. The needs go on at your daily average, and payments still due are added.') : t('Wants and needs go on at your daily average, and payments still due are added.')}</p>}
+        {isNow && daysLeft > 0 && <p>{now.method === 'ml' ? t('The wants come from your own transactions. The needs go on at your daily average, and payments still due are added.') : t('Wants and needs go on at your daily average, and payments still due are added.')}</p>}
       </HowTitle>
       <p className="huge"><RollingNumber value={saving} format={baht} fromZero /></p>
       <p className="forecast-advice">{advice()}</p>

@@ -13,7 +13,7 @@ export const everyDay = ({ transactions }: Pick<Ledger, 'transactions'>, today: 
 /** Why there is nothing to make a file of, or null. */
 export function rangeProblem({ transactions }: Pick<Ledger, 'transactions'>, range: Range): string | null {
   if (range.end < range.start) return msg('The last day is before the first.')
-  return entriesIn(transactions, range).length ? null : msg('There are no entries in these days.')
+  return entriesIn(transactions, range).length ? null : msg('There are no transactions in these days.')
 }
 
 export type Report = {

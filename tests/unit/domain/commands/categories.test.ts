@@ -62,7 +62,7 @@ describe('hiding and deleting', () => {
   })
   test('CAT-09 a category with entries needs a new home for them, of the same kind', () => {
     const into = (moveTo: number | null) => refusal(() => commands.deleteCategory(nov, { id: Drinks, moveTo }))
-    expect(into(null)).toBe('Choose the category its entries move to.')
+    expect(into(null)).toBe('Choose the category its transactions move to.')
     expect(into(CATEGORY.Wages!)).toBe('Choose another category of the same kind.')
     expect(into(Drinks)).toBe('Choose another category of the same kind.')
   })

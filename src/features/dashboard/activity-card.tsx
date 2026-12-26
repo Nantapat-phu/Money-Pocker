@@ -28,8 +28,8 @@ export function ActivityCard() {
   return (
     <section id="entries" tabIndex={-1} className="card is-roomy is-dark on-dark activity-card" style={{ '--span': 7 }}>
       <div className="row">
-        <HowTitle title={t('Entries per day')}>
-          <p>{t('Entries of every kind count. The three numbers use whole weeks only, so a week that is not over yet does not pull them down.')}</p>
+        <HowTitle title={t('Transactions per day')}>
+          <p>{t('Transactions of every kind count. The three numbers use whole weeks only, so a week that is not over yet does not pull them down.')}</p>
         </HowTitle>
         <Segmented label={t('How far back')} value={months} onChange={setMonths} options={[{ value: 3, label: t('3 months') }, { value: 6, label: t('6 months') }, { value: 12, label: t('12 months') }]} />
       </div>

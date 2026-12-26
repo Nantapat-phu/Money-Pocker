@@ -10,7 +10,7 @@ export function PastImports({ imports, onOpen }: { imports: PastImport[]; onOpen
   return (
     <section className="card is-roomy import-past" style={{ '--span': 12 }}>
       <h2>{t('Your imports')}</h2>
-      <p className="sub note">{t('Open one to change its entries, or to take the whole file back.')}</p>
+      <p className="sub note">{t('Open one to change its transactions, or to take the whole file back.')}</p>
       <ul className="lines">
         {imports.map((past) => (
           <li key={past.batch.id}>

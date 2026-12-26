@@ -33,7 +33,7 @@ export function WeekCard({ now, period, isNow }: ShownMonth) {
   const say = { amount: baht(Math.abs(more)) }
 
   const change = () => {
-    if (!hasBefore) return t('It takes a second week of entries to compare.')
+    if (!hasBefore) return t('It takes a second week of transactions to compare.')
     if (Math.abs(more) < BAHT / 2) return isWhole ? t('The same as the week before') : t('The same as by this day last week')
     if (isWhole) return more > 0 ? t('{amount} more than the week before', say) : t('{amount} less than the week before', say)
     return more > 0 ? t('{amount} more than by this day last week', say) : t('{amount} less than by this day last week', say)

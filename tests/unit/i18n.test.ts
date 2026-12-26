@@ -13,8 +13,8 @@ test('WEB-04 every text exists in Thai, with the same placeholders, and none is 
   for (const text of texts) expect([text, placeholders(th[text]!)]).toEqual([text, placeholders(text)])
 })
 test('a text the user typed is not in the dictionary, so it stays as it is', () => {
-  const t = translator({ Food: 'อาหาร', '{n} entries': '{n} รายการ' })
-  expect([t('Food'), t('Books'), t('{n} entries', { n: 3 })]).toEqual(['อาหาร', 'Books', '3 รายการ'])
+  const t = translator({ Food: 'อาหาร', '{n} transactions': '{n} รายการ' })
+  expect([t('Food'), t('Books'), t('{n} transactions', { n: 3 })]).toEqual(['อาหาร', 'Books', '3 รายการ'])
 })
 test('WEB-16 money is written the same way everywhere', () => {
   expect([1234.5, -640, 0, 0.4, -0.4].map((n) => baht(n * 100))).toEqual(['฿1,235', '-฿640', '฿0', '฿0', '฿0'])

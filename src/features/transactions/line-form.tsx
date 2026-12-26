@@ -54,7 +54,7 @@ export function LineForm<N extends CommandName>({ entry, title, command, input, 
       <div className="form-end">
         <button type="button" className="button warns" disabled={isSaving} onClick={() => setDeleting(true)}>{deleteLabel}</button>
         <button type="button" className="button" onClick={leave}>{t('Cancel')}</button>
-        <button className="button is-primary" disabled={refusal !== null || isSaving}>{t('Save entry')}</button>
+        <button className="button is-primary" disabled={refusal !== null || isSaving}>{t('Save transaction')}</button>
       </div>
       {isDeleting && <DeleteEntry entry={entry} onClose={() => setDeleting(false)} onDeleted={onDeleted} />}
     </form>

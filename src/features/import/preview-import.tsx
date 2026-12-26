@@ -62,7 +62,7 @@ export function PreviewImport({ file, onCancel, onDone }: Props) {
     setCategoryFor({})
     setChosen({})
   }
-  const entries = (count: number) => (count === 1 ? t('1 entry') : t('{count} entries', { count: countOf(count) }))
+  const entries = (count: number) => (count === 1 ? t('1 transaction') : t('{count} transactions', { count: countOf(count) }))
   const load = async () => {
     const saved = await save('importEntries', input)
     if (!saved) return
@@ -206,7 +206,7 @@ function Balances({ before, after, unknown, accountFor, onChange }: BeforeAfter 
   return (
     <section className="card">
       <h2>{t('Account balances')}</h2>
-      <p className="sub note">{t('These entries change how much is in each account.')}</p>
+      <p className="sub note">{t('These transactions change how much is in each account.')}</p>
       <ul className="lines import-balances">
         {changed.map(({ id, name }) => (
           <li key={id}>

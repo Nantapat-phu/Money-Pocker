@@ -41,8 +41,8 @@ export function AdjustBalance({ account, balance, batchId, onDone }: Props) {
         {refusal
           ? t(refusal.message, refusal.params)
           : difference
-            ? t('This adds one entry of {amount}. It is not counted as income or spending.', { amount: `${difference > 0 ? '+' : ''}${bahtOf(difference)}` })
-            : t('The site says {amount}. Use this when an entry was forgotten.', { amount: bahtOf(isCredit ? -balance : balance) })}
+            ? t('This adds one transaction of {amount}. It is not counted as income or spending.', { amount: `${difference > 0 ? '+' : ''}${bahtOf(difference)}` })
+            : t('The site says {amount}. Use this when a transaction was forgotten.', { amount: bahtOf(isCredit ? -balance : balance) })}
       </p>
       <FormError>{problem()}</FormError>
       <div className="form-end">

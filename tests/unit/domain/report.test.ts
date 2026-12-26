@@ -40,7 +40,7 @@ describe('the report', () => {
 })
 describe('the range', () => {
   test('RPT-06 a range without entries says so', () => {
-    expect(rangeProblem(nov, { start: '2026-09-01', end: '2026-10-31' })).toBe('There are no entries in these days.')
+    expect(rangeProblem(nov, { start: '2026-09-01', end: '2026-10-31' })).toBe('There are no transactions in these days.')
     expect(rangeProblem(nov, NOVEMBER)).toBeNull()
   })
   test('RPT-07 the end cannot be before the start', () => {

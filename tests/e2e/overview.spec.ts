@@ -103,6 +103,12 @@ test('OVW-41 before anything is logged today, the card has the last day with ent
 })
 test('OVW-09 a month before the first entry has nothing in it, and the arrows still work', async ({ page }) => {
   await signIn(page)
+  // the first transaction brings the calendar
+  await page.goto('/add')
+  await page.getByLabel('Amount in baht').fill('45')
+  await page.getByLabel('Item name').fill('Coffee')
+  await page.getByRole('button', { name: 'Save transaction' }).click()
+  await page.getByRole('link', { name: 'Overview', exact: true }).first().click()
   const turn = (name: string) => page.locator('.page-head').getByRole('button', { name })
   await turn('Previous month').click()
   await expect(shownMonth(page)).toHaveText('October 2026')
@@ -314,16 +320,16 @@ test('Pocker knows the limit for all spending', async ({ page }) => {
 test('FCT-08 the page says where the forecast comes from', async ({ page }) => {
   await changeDemo(page, "ledger.forecasts = [{ made_on: '2026-11-22', wants_to_come: 66100, method: 'ml', days_of_data: 145 }]", 'insights')
   const card = page.locator('.wants-card')
-  await expect(card).toContainText('ML expects ฿2,595 by 30 November, from 145 days of entries.')
+  await expect(card).toContainText('The forecast is ฿2,595 by 30 November, from 145 days of transactions.')
   await expect(card).not.toContainText('daily average')
   await changeDemo(page, "ledger.forecasts = []; ledger.transactions = ledger.transactions.filter((t) => t.happened_on >= '2026-10-01')", 'insights')
   await expect(card).toContainText('Your daily average takes them to')
-  await expect(card).toContainText('With 60 days of entries ML works it out, which is more exact.')
+  await expect(card).toContainText('With 60 days of transactions the forecast is more exact.')
 })
 test('OVW-34 somebody new meets a friendly Pocker and no warnings', async ({ page }) => {
   await signIn(page)
   await expect(page.locator('.greeting h2')).toHaveText(/^Good (morning|afternoon|evening), /)
-  await expect(page.locator('.pocker-says')).toHaveText('Hello. Add your first entry and I will do the sums.')
+  await expect(page.locator('.pocker-says')).toHaveText('Hello. Add your first transaction and I will do the sums.')
   await expect(page.locator('.pocker img')).toHaveAttribute('src', /normal/)
   await expect(page.locator('main')).not.toContainText(/NaN|Infinity|undefined/)
 })
@@ -377,6 +383,48 @@ test('OVW-46 the balance chart says its forecast in words', async ({ page }) => 
   await changeDemo(page, "ledger.accounts[0].opening_balance -= 260000", 'insights')
   await expect(guess).toContainText('It runs out around 26 November.')
   await expect(page.locator('.answers strong')).toHaveText('Spend ฿161 less a day')
+})
+test('OVW-50 a new account starts with four things to do, and the cards come with the first transaction', async ({ page }) => {
+  await signIn(page)
+  const start = page.locator('.start-here')
+  const row = (name: string) => start.getByRole('listitem').filter({ has: page.getByRole('link', { name, exact: true }) })
+  await expect(start.getByRole('link')).toHaveText(['Set balances', 'Add income', 'Add transaction', 'Import'])
+  await expect(row('Set balances')).toContainText('Every account says ฿0')
+  await expect(start.locator('.is-primary')).toHaveText('Set balances')
+  for (const card of ['.week-card', '.forecast-card', '.coming-up']) await expect(page.locator(card)).toHaveCount(0)
+
+  // the balance can be typed at once, and setting it is not yet a transaction
+  await start.getByRole('link', { name: 'Set balances' }).click()
+  await expect(page.locator('.account-panel').getByRole('textbox').first()).toBeFocused()
+  await page.keyboard.type('5000')
+  await page.getByRole('button', { name: 'Save balance' }).click()
+  await expect(page.locator('main h1')).toHaveText('You have ฿5,000')
+  await page.getByRole('link', { name: 'Overview', exact: true }).first().click()
+  await expect(row('Set balances')).toContainText('You have ฿5,000')
+  await expect(start.locator('.is-primary')).toHaveText('Add income')
+  await expect(page.locator('.pocker-says')).toHaveText('Hello. Add your first transaction and I will do the sums.')
+  await expect(page.locator('.pocker img')).toHaveAttribute('src', '/pocker/normal.svg')
+
+  await start.getByRole('link', { name: 'Add income' }).click()
+  await expect(page.getByRole('button', { name: 'Income', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByLabel('Amount in baht').fill('8000')
+  await page.getByLabel('Item name').fill('Pocket money')
+  await page.getByRole('group', { name: 'Category' }).getByRole('button', { name: /^Allowance/ }).click()
+  await page.getByRole('button', { name: 'Save transaction' }).click()
+  await page.getByRole('link', { name: 'Overview', exact: true }).first().click()
+  await expect(page.locator('.week-card')).toBeVisible()
+  await expect(start).toHaveCount(0)
+})
+test('OVW-51 the card about wants is named after what is in it', async ({ page }) => {
+  await openDemo(page, 'insights')
+  await expect(page.getByRole('heading', { name: 'Wants this month' })).toBeVisible()
+  await page.getByRole('button', { name: 'Previous month' }).first().click()
+  await expect(page.getByRole('heading', { name: 'Wants in October' })).toBeVisible()
+  for (const section of ['insights', 'goals', 'overview']) {
+    await openDemo(page, section)
+    // the notes behind the info buttons are on the page too
+    await expect(page.locator('main')).not.toContainText(/\bML\b/)
+  }
 })
 test('WEB-29 the name in the last line opens Overview', async ({ page }) => {
   await openDemo(page, 'goals')

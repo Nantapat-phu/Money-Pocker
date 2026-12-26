@@ -33,7 +33,7 @@ export function CategoryTrends() {
       </HowTitle>
       <p className="lead">
         {!trends.length
-          ? t('Too early to tell. It needs entries from at least 3 months.')
+          ? t('Too early to tell. It needs transactions from at least 3 months.')
           : up
             ? t('{category} is going up, about {amount} more a month.', about(up))
             : down

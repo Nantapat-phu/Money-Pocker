@@ -128,7 +128,7 @@ function useMoneyAnswer({ now, period, entries, isNow }: ShownMonth) {
       const below = belowZero(dailyBalances(ledger, period)).map((d) => d.day)
       return { question: t('Did my money last?'), answer: below.length ? t('No, it was below zero on {days}', { days: daysText(below) }) : t('Yes, it never went below zero') }
     }
-    if (!entries.length) return { question: t('Will my money last?'), answer: t('It takes the first entry of the month to say') }
+    if (!entries.length) return { question: t('Will my money last?'), answer: t('It takes the first transaction of the month to say') }
     const { balance, runsOut } = moneyEnds(ledger, now, today)
     const left = { amount: baht(balance), day: dates.long(now.period.end) }
     const answer = runsOut ? t('No, it runs out around {day}', { day: dates.long(runsOut) }) : balance < 0 ? t('No, it is below zero') : now.daysLeft ? t('Yes, about {amount} is left on {day}', left) : t('Yes, {amount} is left', left)
@@ -149,8 +149,8 @@ function useSpendingAnswer({ period, entries, isNow }: ShownMonth) {
   const say = { amount: baht(Math.abs(spent - before)), month: dates.month(shiftPeriod(period, -1).month) }
   const direction = directionOf(spent - before, before, STEADY)
   const answer = () => {
-    if (isNow && !entries.length && hasBefore) return t('It takes the first entry of the month to say')
-    if (!hasBefore || !before) return t('It takes a second month of entries to compare')
+    if (isNow && !entries.length && hasBefore) return t('It takes the first transaction of the month to say')
+    if (!hasBefore || !before) return t('It takes a second month of transactions to compare')
     if (direction === 'steady') return t('About the same as {month}', say)
     if (direction === 'down') return isNow ? t('Yes, about {amount} less than {month}', say) : t('Yes, {amount} less than {month}', say)
     return isNow ? t('No, about {amount} more than {month}', say) : t('No, {amount} more than {month}', say)

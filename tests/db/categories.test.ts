@@ -41,7 +41,7 @@ test('CAT-11 moving and deleting happen together or not at all', async () => {
 test('CAT-12 Log again items and bills move too', async () => {
   await as(user, `insert into public.quick_items (position, name, amount, category_id) values (1, 'Cat food', 120, $1)`, [id.Pets])
   await as(user, `insert into public.bills (name, amount, due_day, category_id, account_id) values ('Vet', 500, 1, $1, $2)`, [id.Pets, id.Everyday])
-  await expect(run(user, 'deleteCategory', { id: id.Pets!, moveTo: null })).rejects.toThrow('Choose the category its entries move to.')
+  await expect(run(user, 'deleteCategory', { id: id.Pets!, moveTo: null })).rejects.toThrow('Choose the category its transactions move to.')
   await run(user, 'deleteCategory', { id: id.Pets!, moveTo: id.Home! })
   expect([await countIn('quick_items', 'Home'), await countIn('bills', 'Home')]).toEqual([1, 1])
 })

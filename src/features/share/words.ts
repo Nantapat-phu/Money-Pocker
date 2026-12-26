@@ -36,7 +36,7 @@ export function wordsOf(wrap: Wrap, { t, tName, dates }: Speech, showsAmounts: b
   const amountOr = (amount: Satang, other: string) => (showsAmounts ? baht(amount) : other)
   const withAmount = (text: string, amount: Satang) => (showsAmounts ? `${text} ${t('That is {amount}.', { amount: baht(amount) })}` : text)
 
-  const entries = wrap.entries === 1 ? t('1 entry') : t('{count} entries', { count: wrap.entries.toLocaleString('en-US') })
+  const entries = wrap.entries === 1 ? t('1 transaction') : t('{count} transactions', { count: wrap.entries.toLocaleString('en-US') })
   const times = first.times === 1 ? t('I paid for it once in {month}.', { month }) : t('I paid for it {count} times in {month}.', { count: first.times, month })
   const [one, two] = top
   const mostly = !two ? t('{day} was mostly for {category}.', { day: dates.short(one!.day), category: tName(one!.category.name) })

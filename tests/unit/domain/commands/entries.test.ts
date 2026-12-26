@@ -116,7 +116,7 @@ describe('changing', () => {
     expect(refusal(() => edit(named('Rent'), { accountId: ACCOUNT.Cash }, { ...nov, accounts }))).toContain('This account was removed.')
   })
   test('money that was lent or adjusted has its own way of changing', () => {
-    expect(refusal(() => edit(nov.transactions.find((t) => t.kind === 'loan_out')!, { kind: 'expense', categoryId: Food }))).toBe('This entry cannot be changed here.')
+    expect(refusal(() => edit(nov.transactions.find((t) => t.kind === 'loan_out')!, { kind: 'expense', categoryId: Food }))).toBe('This transaction cannot be changed here.')
   })
   test('TXN-26 deleting gives the money back to the account', () => {
     const ledger = applyChanges(nov, commands.deleteEntry(nov, { id: named('Cinema with friends').id }))
@@ -152,7 +152,7 @@ describe('a day without spending', () => {
     expect(commands.noSpendingToday(marked, {}, TODAY)).toEqual([])
   })
   test('NOT-31 a day with spending cannot be marked', () => {
-    expect(refusal(() => commands.noSpendingToday(nov, {}, TODAY))).toBe('Today already has {count} entries, so it is not a no-spending day.')
+    expect(refusal(() => commands.noSpendingToday(nov, {}, TODAY))).toBe('Today already has {count} transactions, so it is not a no-spending day.')
   })
   test('NOT-32 logging an expense later removes the mark', () => {
     expect(add({ day: TODAY }, marked).no_spend_days).toEqual([])

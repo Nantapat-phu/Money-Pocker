@@ -77,7 +77,7 @@ function CategoryLine({ category, onEdit }: { category: Category; onEdit: () => 
   const name = tName(category.name)
   const entries = ledger.transactions.filter((entry) => entry.category_id === id).length
   const limit = limitIn(ledger.spending_limits, id, periodOf(today, ledger.profile.month_start_day).month)
-  const count = entries === 1 ? t('1 entry') : t('{count} entries', { count: entries })
+  const count = entries === 1 ? t('1 transaction') : t('{count} transactions', { count: entries })
 
   return (
     <li className={cx('whole-row', is_hidden && 'is-hidden')}>

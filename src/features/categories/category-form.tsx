@@ -85,7 +85,7 @@ export function CategoryForm({ category, start, onDone }: Props) {
           <div className="category-more">
             <button type="button" className="button warns" onClick={() => setRemoving(true)}>{t('Remove category')}</button>
             {!category.is_hidden && (
-              <button type="button" className="button" disabled={isSaving} onClick={async () => (await save('hideCategory', { id: category.id, hide: true })) && onDone(t('{name} is hidden from forms. Its entries stay as they are.', { name: title }))}>
+              <button type="button" className="button" disabled={isSaving} onClick={async () => (await save('hideCategory', { id: category.id, hide: true })) && onDone(t('{name} is hidden from forms. Its transactions stay as they are.', { name: title }))}>
                 {t('Hide from forms')}
               </button>
             )}
@@ -120,10 +120,10 @@ function RemoveCategory({ category, onCancel, onDone }: { category: Category; on
       {needsHome ? (
         <>
           <p className="sub note">
-            {count ? t('{count} entries use this category. They stay in your history under the one you choose.', { count }) : t('A payment or a Log again item uses this category. It moves to the one you choose.')}
+            {count ? t('{count} transactions use this category. They stay in your history under the one you choose.', { count }) : t('A payment or a Log again item uses this category. It moves to the one you choose.')}
           </p>
-          <FieldGroup className="category-home" label={t('Move its entries to')} error={wrong('moveTo')}>
-            {(errorId) => <Picker label={t('Move its entries to')} errorId={errorId} value={moveTo} onChange={setMoveTo} options={mates.map((c) => ({ value: c.id, label: tName(c.name), emoji: c.emoji }))} />}
+          <FieldGroup className="category-home" label={t('Move its transactions to')} error={wrong('moveTo')}>
+            {(errorId) => <Picker label={t('Move its transactions to')} errorId={errorId} value={moveTo} onChange={setMoveTo} options={mates.map((c) => ({ value: c.id, label: tName(c.name), emoji: c.emoji }))} />}
           </FieldGroup>
         </>
       ) : (

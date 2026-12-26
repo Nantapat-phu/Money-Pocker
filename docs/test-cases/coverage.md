@@ -26,14 +26,14 @@ Every acceptance criterion and the case IDs that check it. "Rules" are the count
 | C7 | Income and spending | QCK-01, QCK-02, QCK-03, QCK-04, QCK-05, QCK-06, QCK-07, QCK-08, QCK-09, QCK-10, QCK-11, QCK-12, QCK-13, QCK-14, QCK-15, QCK-16, QCK-17, QCK-21, QCK-22, THA-01, THA-02, THA-03, THA-04, THA-05, THA-06, THA-07, THA-08, THA-09 |
 | C8 | Income and spending | QCK-09, QCK-10, QCK-18, QCK-19, QCK-20 |
 | C9 | Income and spending | QCK-23, QCK-24, QCK-25, QCK-26, QCK-27 |
-| D1 | Overview | LED-12, LED-13, LED-14, LED-15, LED-16, OVW-01, OVW-02, OVW-03, OVW-29, OVW-38, OVW-39, OVW-40, OVW-42, OVW-44, OVW-45, OVW-46, OVW-47, OVW-48, FCT-02, OVW-49 |
+| D1 | Overview | LED-12, LED-13, LED-14, LED-15, LED-16, OVW-01, OVW-02, OVW-03, OVW-29, OVW-38, OVW-39, OVW-40, OVW-42, OVW-44, OVW-45, OVW-46, OVW-47, OVW-48, FCT-02, OVW-49, OVW-50, OVW-51 |
 | D2 | Overview | OVW-04, OVW-05, OVW-06, OVW-07, OVW-08 |
 | D3 | Overview | OVW-06, OVW-09, OVW-10, OVW-11 |
 | D4 | Overview | LED-12, OVW-12, OVW-13, OVW-14 |
 | D5 | Overview | OVW-15, OVW-16, OVW-17, OVW-18, OVW-36, OVW-41 |
 | D6 | Overview | OVW-19, OVW-20, OVW-21, OVW-43 |
 | D7 | Overview | OVW-22, OVW-23, OVW-24, OVW-25, OVW-26, OVW-27, OVW-28 |
-| E1 | Goals and limits | TXN-17, TXN-18, GOL-01, GOL-02, GOL-03, GOL-04, GOL-17, GOL-27, GOL-28, GOL-29 |
+| E1 | Goals and limits | TXN-17, TXN-18, GOL-01, GOL-02, GOL-03, GOL-04, GOL-17, GOL-27, GOL-28, GOL-29, GOL-30 |
 | E2 | Goals and limits | GOL-05, GOL-06, GOL-07, NOT-01, NOT-02, NOT-03, NOT-06, NOT-12 |
 | E3 | Goals and limits | GOL-08, GOL-09, GOL-10, GOL-11, GOL-13, GOL-14, GOL-26, SET-02 |
 | E4 | Goals and limits | GOL-12, GOL-15, GOL-16, GOL-25, GOL-29 |

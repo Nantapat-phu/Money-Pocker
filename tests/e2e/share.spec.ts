@@ -20,7 +20,7 @@ test('RPT-15 a month can be saved as five pictures or as one', async ({ page }) 
   const window = await openShare(page)
   page.on('request', (request) => request.method() !== 'GET' && requests.push(request.url()))
   await expect(window.getByRole('img')).toHaveCount(5)
-  await expect(window.getByRole('img').first()).toHaveAttribute('alt', /My November money.*57 entries so far/)
+  await expect(window.getByRole('img').first()).toHaveAttribute('alt', /My November money.*57 transactions so far/)
 
   const names: string[] = []
   page.on('download', (file) => names.push(file.suggestedFilename()))

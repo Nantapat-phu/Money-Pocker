@@ -28,7 +28,7 @@ export function LatestEntries({ account }: { account: Account }) {
   return (
     <section className="card latest-entries">
       <div className="row">
-        <h2>{t('Latest entries')}</h2>
+        <h2>{t('Latest transactions')}</h2>
         {isReady('transactions') && <Link href={`${base}/transactions?account=${account.id}`}>{t('All transactions')}</Link>}
       </div>
       {moves.length ? (

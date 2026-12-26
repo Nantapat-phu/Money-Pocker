@@ -29,13 +29,13 @@ export function CategoryGroups({ rows, categoryFor, onChoose }: Props) {
   return (
     <div className="import-groups">
       <h3>{t('Which category are these?')}</h3>
-      <p className="sub note">{t('The site does not know these names from your file. Choose once, and every entry with that name follows.')}</p>
+      <p className="sub note">{t('The site does not know these names from your file. Choose once for each name.')}</p>
       <Paged items={asks}>
         {([group, same]) => {
           const { fileCategory: name, kind } = same[0]!
           return (
             <li key={group}>
-              <span className="main"><b>{name}</b><small className="sub">{same.length === 1 ? t('1 entry') : t('{count} entries', { count: countOf(same.length) })}</small></span>
+              <span className="main"><b>{name}</b><small className="sub">{same.length === 1 ? t('1 transaction') : t('{count} transactions', { count: countOf(same.length) })}</small></span>
               <Picker
                 label={t('Category for every {name}', { name })}
                 value={categoryFor[group] ?? null}
@@ -51,7 +51,7 @@ export function CategoryGroups({ rows, categoryFor, onChoose }: Props) {
         <Dialog title={t('New category')} onClose={() => setAdding(null)}>
           {(close) => (
             <>
-              <p className="sub">{t('Every {name} entry goes in it. The category stays even if you cancel the import.', { name: adding.fileCategory })}</p>
+              <p className="sub">{t('Every {name} transaction goes in it. The category stays even if you cancel the import.', { name: adding.fileCategory })}</p>
               <CategoryForm
                 category={null}
                 start={{ name: [...adding.fileCategory].slice(0, 40).join(''), kind: adding.kind }}

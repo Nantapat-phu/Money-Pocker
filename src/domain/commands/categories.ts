@@ -60,7 +60,7 @@ export function deleteCategory(ledger: Ledger, input: { id: number; moveTo: numb
   keepOne(ledger, category)
   const moveTo = read(input).optionalId('moveTo')
   if (moveTo === null) {
-    refuseIf(isUsed(ledger, category.id), msg('Choose the category its entries move to.'), {}, 'moveTo')
+    refuseIf(isUsed(ledger, category.id), msg('Choose the category its transactions move to.'), {}, 'moveTo')
     return [remove('categories', category.id)]
   }
   const home = find(ledger, 'categories', moveTo)

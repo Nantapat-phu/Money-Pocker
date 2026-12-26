@@ -44,7 +44,7 @@ export function ExportDialog({ range: first, onClose }: { range: Range; onClose:
   const statement = statementOf(ledger, range, picked)
   const { rows, moneyIn, moneyOut } = statement
   const problem = rangeProblem(ledger, range) ?? (rows.length ? null : msg('Choose at least one category.'))
-  const count = rows.length === 1 ? t('1 entry') : t('{count} entries', { count: countOf(rows.length) })
+  const count = rows.length === 1 ? t('1 transaction') : t('{count} transactions', { count: countOf(rows.length) })
   const toggle = (id: number) => setChosen(used.map((u) => u.category.id).filter((c) => picked!.includes(c) !== (c === id)))
 
   // the two libraries are large, so they come only when a file is asked for
@@ -94,7 +94,7 @@ export function ExportDialog({ range: first, onClose }: { range: Range; onClose:
             </div>
           </div>
           <div className="export-part">
-                <Segmented label={t('What goes in')} value={picked ? 'some' : 'all'} onChange={(what) => setChosen(what === 'all' ? null : used.slice(0, 1).map((u) => u.category.id))} options={[{ value: 'all', label: t('Every entry') }, { value: 'some', label: t('Some categories'), disabled: !used.length }]} />
+                <Segmented label={t('What goes in')} value={picked ? 'some' : 'all'} onChange={(what) => setChosen(what === 'all' ? null : used.slice(0, 1).map((u) => u.category.id))} options={[{ value: 'all', label: t('Every transaction') }, { value: 'some', label: t('Some categories'), disabled: !used.length }]} />
                 {picked && (
                   <div className="export-categories" role="group" aria-label={t('Categories')}>
                     {used.map(({ category, total }) => (
@@ -109,9 +109,9 @@ export function ExportDialog({ range: first, onClose }: { range: Range; onClose:
             {problem ? t(problem) : <><b>{count}</b>{moneyIn > 0 && <span>{t('In {amount}', { amount: baht(moneyIn) })}</span>}{moneyOut > 0 && <span>{t('Out {amount}', { amount: baht(moneyOut) })}</span>}</>}
           </p>
           <div className="export-choices" role="group" aria-label={t('Choose a format')}>
-            {choice('statement', t('Statement, PDF'), picked ? t('Line by line, with a total for each category') : t('Line by line, with the balance after each entry'), close)}
+            {choice('statement', t('Statement, PDF'), picked ? t('Line by line, with a total for each category') : t('Line by line, with the balance after each transaction'), close)}
             {choice('report', t('Summary, PDF'), picked ? t('One page, always with every category') : t('A one-page report to read or print'), close)}
-            {choice('excel', 'Excel', t('The same entries, ready for your own sums'), close)}
+            {choice('excel', 'Excel', t('The same transactions, ready for your own sums'), close)}
           </div>
           <FormError>{hasFailed ? t('The file could not be made. Check your connection and try again.') : undefined}</FormError>
           <div className="form-end"><button type="button" className="button" onClick={close}>{t('Cancel')}</button></div>

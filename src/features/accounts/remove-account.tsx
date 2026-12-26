@@ -24,7 +24,7 @@ export function RemoveAccount({ account, balance, onClose }: Props) {
     ? [t('{name} is your main account', { name }), t('Your pay arrives here, and your cards and bills are paid from here. Choose another main account first: open it, press the pencil next to its name, then "Use as my main account".')]
     : refusal
       ? [balance > 0 && holdsMoney(account) ? t('Empty {name} first', { name }) : t('Bring {name} to 0 first', { name }), t(refusal.message, refusal.params)]
-      : [t('Remove {name}?', { name }), t('It leaves your list of accounts. Your totals and old entries stay the same.')]
+      : [t('Remove {name}?', { name }), t('It leaves your list of accounts. Your totals and old transactions stay the same.')]
 
   return (
     <Dialog title={title} onClose={onClose}>

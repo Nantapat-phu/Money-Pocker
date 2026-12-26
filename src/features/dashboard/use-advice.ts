@@ -21,7 +21,7 @@ export function useAdvice(now: Outlook): Text {
   const reach = (less: number) => t('Spend {less} less a day on wants and you reach your {goal} goal.', { less: baht(less), goal })
   switch (advice.kind) {
     case 'start':
-      return { title: t('Log the first thing you buy'), why: t('This page answers more with every entry.'), to: 'add', link: t('Add transaction') }
+      return { title: t('Log the first thing you buy'), why: t('This page answers more with every transaction.'), to: 'add', link: t('Add transaction') }
     case 'below':
       return { title: t('Bring your balance back above zero'), why: t('It is {amount} below zero. Buy only what you need until it is back.', { amount: baht(advice.amount) }), ...toCut }
     case 'runsOut':

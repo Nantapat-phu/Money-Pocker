@@ -68,11 +68,11 @@ export function backupMail({ transactions }: Ledger, { words: { t, dates }, site
   const about = { count: countOf(days.length), first: dates.longYear(days[0]!), last: dates.longYear(days.at(-1)!) }
   return {
     subject: t('Your Money Pocker backup'),
-    preview: t('Every entry in one Excel file.'),
+    preview: t('Every transaction in one Excel file.'),
     foot: t('You asked for this backup in Settings, where you can also turn it off.'),
     body:
       heading(t('Here is your backup')) +
-      paragraph(days.length === 1 ? t('The Excel file has your one entry, from {first}. Keep it somewhere safe.', about) : t('The Excel file has all {count} entries, from {first} to {last}. Keep it somewhere safe.', about)) +
+      paragraph(days.length === 1 ? t('The Excel file has your one transaction, from {first}. Keep it somewhere safe.', about) : t('The Excel file has all {count} transactions, from {first} to {last}. Keep it somewhere safe.', about)) +
       paragraph(t('Everything you logged is in it, so send it on only to people you trust. Import can read spending and income back into the site, up to 5,000 rows at a time. Transfers, loans and balance corrections are in the file, but you would add those again yourself.')) +
       buttons({ label: t('Open Overview'), href: `${site}/overview` }),
   }
@@ -118,10 +118,10 @@ const RHYTHMS: Record<Summary['every'], (summary: Summary, words: Words, time: s
     const about = { day, count, weekday: dates.weekday(range.end) }
     return {
       subject: t('Your money today, {day}', about),
-      preview: count === 1 ? t('One entry today, and where the month is heading.') : count ? t('{count} entries today, and where the month is heading.', about) : t('Nothing today, and where the month is heading.'),
+      preview: count === 1 ? t('One transaction today, and where the month is heading.') : count ? t('{count} transactions today, and where the month is heading.', about) : t('Nothing today, and where the month is heading.'),
       foot: t('You get this summary every day at {time}.', { time }),
       title: t('Here is how your {weekday} went', about),
-      intro: count === 1 ? t('You logged one entry on {day}. Below is how the month is going so far.', about) : count ? t('You logged {count} entries on {day}. Below is what you spent, and how the month is going so far.', about) : t('You logged nothing on {day}. Below is how the month is going so far.', about),
+      intro: count === 1 ? t('You logged one transaction on {day}. Below is how the month is going so far.', about) : count ? t('You logged {count} transactions on {day}. Below is what you spent, and how the month is going so far.', about) : t('You logged nothing on {day}. Below is how the month is going so far.', about),
       total: t('Spent today'),
       line: missing ? t('{amount} more and you reach your saving goal.', { amount: baht(missing) }) : now.saving <= 0 ? t('At this pace, nothing is left to save.') : goal ? t('You are on the way to your saving goal.') : t('No goal yet. How much shall we save?'),
     } // prettier-ignore

@@ -211,7 +211,7 @@ function markRepeats(rows: ImportRow[], ledger: Ledger): ImportRow[] {
     const key = names.map((name) => rowKey(row, name)).find((key) => key !== null && there.get(key))
     if (!key) return row
     there.set(key, there.get(key)! - 1)
-    return { ...row, problem: { message: msg('Already in your entries.') } }
+    return { ...row, problem: { message: msg('Already in your transactions.') } }
   })
   const inFile = countBy(marked, (row) => rowKey(row))
   return marked.map((row) => ((inFile.get(rowKey(row)) ?? 0) > 1 && !row.problem ? { ...row, notes: [...row.notes, { message: msg('Another row in this file looks the same.') }] } : row))

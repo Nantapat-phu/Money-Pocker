@@ -40,7 +40,7 @@ export function RepeatingCosts() {
   return (
     <section className="card repeating-costs">
       <HowTitle title={t('Costs that repeat')}><p>{t('It needs the same name, a similar amount and a similar day for at least 3 months. More months make it more exact.')}</p></HowTitle>
-      <p className="sub note">{t('Found in your entries. Add one to see it on the calendar and get a reminder.')}</p>
+      <p className="sub note">{t('Found in your transactions. Add one to see it on the calendar and get a reminder.')}</p>
       <ul className="lines">
         {costs.map((cost) => {
           const done = still.find((d) => nameKey(d.cost.name) === nameKey(cost.name))

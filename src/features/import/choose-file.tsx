@@ -38,7 +38,7 @@ export function ChooseFile({ isUndone, onOpen, children }: { isUndone?: boolean;
   return (
     <Cards>
       <section className="card is-roomy" style={{ '--span': 8 }}>
-        {isUndone && <p className="hint is-good import-undone" role="status">{t('The import was undone. Your entries are back to how they were.')}</p>}
+        {isUndone && <p className="hint is-good import-undone" role="status">{t('The import was undone. Your transactions are back to how they were.')}</p>}
         <div
           className={cx('drop-zone', isOver && 'is-over')}
           onDragOver={(e) => {

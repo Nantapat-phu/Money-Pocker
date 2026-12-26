@@ -10,9 +10,9 @@ export function useImportWords() {
   const { t, dates } = useI18n()
   return {
     cameIn: ({ created_at }: ImportBatch) => t('Imported {date}', { date: dates.longYear(todayInThailand(new Date(created_at))) }),
-    count: (count: number) => (count === 1 ? t('1 entry') : t('{count} entries', { count: countOf(count) })),
+    count: (count: number) => (count === 1 ? t('1 transaction') : t('{count} transactions', { count: countOf(count) })),
     /** The days its entries are about. */
-    days: ({ start, end }: PastImport) => (start && end ? rangeText(t, dates, { start, end }) : t('No entries left')),
+    days: ({ start, end }: PastImport) => (start && end ? rangeText(t, dates, { start, end }) : t('No transactions left')),
     state: ({ waiting }: PastImport) => (waiting ? t('{count} to check', { count: countOf(waiting) }) : t('Checked')),
   }
 }

@@ -154,7 +154,7 @@ function AmountHint({ entry: { form, opened }, category, error }: { entry: Entry
         ? t('About {times} times your usual {amount}. Check for an extra 0.', { times, amount: baht(usual!) })
         : usual
           ? t('You usually spend about {amount} a time on {category}.', { amount: baht(usual), category })
-          : t('Not enough {category} entries yet to tell when an amount looks wrong.', { category })
+          : t('Not enough {category} transactions yet to tell when an amount looks wrong.', { category })
   return <p id="amount-hint" className={cx('hint', Boolean(error || times) && 'is-warning')} aria-live="polite">{text}</p>
 }
 

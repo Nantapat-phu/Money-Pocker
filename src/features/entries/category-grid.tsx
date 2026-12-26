@@ -34,7 +34,7 @@ export function CategoryGrid({ kind, value, opened, onChange, error }: Props) {
     <fieldset className="category-choice" aria-labelledby="category-title">
       <legend>
         <span id="category-title">{t('Category')}</span>
-        <How of={t('Category')} label={t('How the category is guessed')}><p>{t('It is guessed from the name and from your earlier entries. Guesses and amount checks get more accurate after about 3 months.')}</p></How>
+        <How of={t('Category')} label={t('How the category is guessed')}><p>{t('It is guessed from the name and from your earlier transactions. Guesses and amount checks get more accurate after about 3 months.')}</p></How>
       </legend>
       <Link className="note" href={`${base}/settings`}>{t('Edit categories')}</Link>
       <div className="category-tiles">

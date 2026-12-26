@@ -117,7 +117,7 @@ export function TransactionsPage() {
           </div>
           {imported > 0 && (
             <p className="row import-waits" role="status">
-              <span><b>{imported === 1 ? t('1 imported entry to check.') : t('{count} imported entries to check.', { count: countOf(imported) })}</b> {t('Check the dates, amounts and categories yourself.')}</span>
+              <span><b>{imported === 1 ? t('1 imported transaction to check.') : t('{count} imported transactions to check.', { count: countOf(imported) })}</b> {t('Check the dates, amounts and categories yourself.')}</span>
               <Link className="button" href={`${base}/import`}>{t('Check now')}</Link>
             </p>
           )}
@@ -139,9 +139,9 @@ export function TransactionsPage() {
           {list.entries.length > 0 && (pages > 1 || list.isFiltered || !view.hasPages) && (
             <nav className="row list-pages" aria-label={t('Pages')}>
               <p className="row">
-                <span className="sub" aria-live="polite">{pages === 1 ? countText(t, list.entries.length) : t('{first} to {last} of {count} entries', { first: page * perPage + 1, last: page * perPage + shown.length, count: list.entries.length })}</span>
+                <span className="sub" aria-live="polite">{pages === 1 ? countText(t, list.entries.length) : t('{first} to {last} of {count} transactions', { first: page * perPage + 1, last: page * perPage + shown.length, count: list.entries.length })}</span>
                 {view.hasPages || list.isFiltered ? (
-                  <button type="button" className="button" onClick={() => show({ filter: ALL_ENTRIES, hasPages: false })}>{t('Show all entries')}</button>
+                  <button type="button" className="button" onClick={() => show({ filter: ALL_ENTRIES, hasPages: false })}>{t('Show all transactions')}</button>
                 ) : (
                   <button type="button" className="button" onClick={() => show({ hasPages: true, at: 0 })}>{t('Show {count} per page', { count: perPage })}</button>
                 )}

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Page not found | Money Pocker', icon
 export default function NotFound() {
   return (
     <RootDocument>
-      <MessagePage title="This page is not here." text="The address may be mistyped, or the page has moved. Your entries are safe.">
+      <MessagePage title="This page is not here." text="The address may be mistyped, or the page has moved. Your transactions are safe.">
         <Link className="button is-primary" href="/">Go to the first page</Link>
       </MessagePage>
     </RootDocument>

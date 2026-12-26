@@ -41,7 +41,7 @@ export function StatementPdf({ statement, accounts, title, today, words }: { sta
   const { t, dates } = words
   const { range, rows, groups, hasBalance, opening, closing, moneyIn, moneyOut } = statement
   const days = t('{from} to {to}', { from: dates.longYear(range.start), to: dates.longYear(range.end) })
-  const count = rows.length === 1 ? t('1 entry') : t('{count} entries', { count: countOf(rows.length) })
+  const count = rows.length === 1 ? t('1 transaction') : t('{count} transactions', { count: countOf(rows.length) })
   const half = Math.ceil(groups.length / 2)
   const hasIn = hasBalance || moneyIn > 0
   const hasOut = hasBalance || moneyOut > 0
@@ -51,7 +51,7 @@ export function StatementPdf({ statement, accounts, title, today, words }: { sta
   )
   const foot = (
     <>
-      <Text style={css.foot} fixed>{t('Made from the entries in Money Pocker. This is not a document from a bank.')}</Text>
+      <Text style={css.foot} fixed>{t('Made from the transactions in Money Pocker. This is not a document from a bank.')}</Text>
       <Text style={css.number} fixed render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
     </>
   )
@@ -64,7 +64,7 @@ export function StatementPdf({ statement, accounts, title, today, words }: { sta
     <>
       <View style={css.head} fixed>
         <Text style={css.date}>{t('Date')}</Text>
-        <Text style={css.what}>{t('Entry')}</Text>
+        <Text style={css.what}>{t('Transaction')}</Text>
         <Text style={css.account}>{t('Account')}</Text>
         {hasIn && <Text style={css.money}>{t('Money in')}</Text>}
         {hasOut && <Text style={css.money}>{t('Money out')}</Text>}
@@ -130,7 +130,7 @@ function Group({ group: { category, kind, count, amount }, words: { t, tName } }
   return (
     <View style={css.group}>
       <Text style={{ flex: 1 }}>{category ? printable(tName(category.name)) : kindName(t, kind)}</Text>
-      <Text style={css.sub}>{count === 1 ? t('1 entry') : t('{count} entries', { count: countOf(count) })}</Text>
+      <Text style={css.sub}>{count === 1 ? t('1 transaction') : t('{count} transactions', { count: countOf(count) })}</Text>
       <Text style={[css.bold, { width: 78, textAlign: 'right', color: amount > 0 ? GREEN : INK }]}>{`${amount > 0 ? '+' : ''}${number(Math.abs(amount))}`}</Text>
     </View>
   )

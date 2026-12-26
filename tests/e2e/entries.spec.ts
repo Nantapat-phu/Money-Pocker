@@ -409,7 +409,7 @@ test('TXN-49 an entry can be corrected from Recently added', async ({ page }) =>
 test('TXN-50 Recently added has only what the user added one by one', async ({ page }) => {
   await openDemo(page, 'import')
   await page.locator('input[type=file]').setInputFiles({ name: 'one.csv', mimeType: 'text/csv', buffer: Buffer.from('Date,Name,Category,Amount,Account\n21/11/2026,Museum ticket,Entertainment,-70,Cash\n') })
-  await page.getByRole('button', { name: 'Import 1 entry' }).click()
+  await page.getByRole('button', { name: 'Import 1 transaction' }).click()
   await expect.poll(() => count(page)).toBe(58)
   await page.goto('/demo/add')
   await expect(recent(page)).toHaveCount(20)
@@ -468,7 +468,7 @@ test('TXN-38 Use fills in the form and saves nothing yet', async ({ page }) => {
 test('NOT-30, NOT-31 a day without spending can be marked, a day with spending cannot', async ({ page }) => {
   await openDemo(page, 'add')
   await page.getByRole('button', { name: 'No spending today' }).click()
-  await expect(page.locator('.form-error')).toHaveText('Today already has 3 entries, so it is not a no-spending day.')
+  await expect(page.locator('.form-error')).toHaveText('Today already has 3 transactions, so it is not a no-spending day.')
   await signIn(page)
   await page.goto('/add')
   await page.getByRole('button', { name: 'No spending today' }).click()

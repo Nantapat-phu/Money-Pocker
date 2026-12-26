@@ -14,10 +14,10 @@ import { BalancesSlide, CalendarSlide, ContributionSlide, ForecastSlide, LatestS
 
 const SLIDES = [
   { name: msg('Calendar'), Slide: CalendarSlide, look: '', title: msg('See which days cost you the most.'), text: msg('Money in and money out, day by day. Point at a day, or tap it, to see everything on it.') },
-  { name: msg('Contribution'), Slide: ContributionSlide, look: 'is-dark on-dark', title: msg('See how much you log each day.'), text: msg('One square is one day. Brighter means more entries. Point at a square, or tap it, to see how many.') },
+  { name: msg('Contribution'), Slide: ContributionSlide, look: 'is-dark on-dark', title: msg('See how much you log each day.'), text: msg('One square is one day. Brighter means more transactions. Point at a square, or tap it, to see how many.') },
   { name: msg('Cards'), Slide: BalancesSlide, look: '', title: msg('Every card and account in one place.'), text: msg('Type in what you spend and see what is left on each one.') },
   { name: msg('Forecast'), Slide: ForecastSlide, look: 'is-orange on-dark', title: msg('Know early how the month will end.'), text: msg('See what you are likely to save, and how much to cut to reach your goal.') },
-  { name: msg('Transactions'), Slide: LatestSlide, look: '', title: msg('Find where your money went.'), text: msg('Every entry keeps its name, category and account.') },
+  { name: msg('Transactions'), Slide: LatestSlide, look: '', title: msg('Find where your money went.'), text: msg('Every transaction keeps its name, category and account.') },
 ] // prettier-ignore
 const PROBLEMS: Record<string, string> = {
   cancelled: msg('You stopped at Google, so nothing was made. You can try again any time.'),

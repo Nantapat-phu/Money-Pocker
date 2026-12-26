@@ -25,7 +25,7 @@ export function EditCard({ card, onClose }: { card: Card; onClose: () => void })
       {(close) =>
         isRemoving ? (
           <>
-            <p className="sub">{t('Only the card goes away. {account} keeps its money and all its entries.', { account: account ? tName(account.name) : '' })}</p>
+            <p className="sub">{t('Only the card goes away. {account} keeps its money and all its transactions.', { account: account ? tName(account.name) : '' })}</p>
             <FormError>{problem()}</FormError>
             <div className="form-end">
               <button type="button" className="button" onClick={() => setRemoving(false)} autoFocus>{t('Cancel')}</button>

@@ -60,7 +60,7 @@ test('ACC-05 a debit card takes money from an account and has no balance of its 
 test('ACC-06 removing a debit card keeps the account and its entries', async ({ page }) => {
   await page.getByRole('button', { name: 'Edit Student debit' }).click()
   await dialog(page).getByRole('button', { name: 'Remove card' }).click()
-  await expect(dialog(page)).toContainText('Everyday keeps its money and all its entries.')
+  await expect(dialog(page)).toContainText('Everyday keeps its money and all its transactions.')
   await dialog(page).getByRole('button', { name: 'Remove card' }).click()
   await expect(page.getByRole('button', { name: /Show Student debit/ })).toHaveCount(0)
   await expect(account(page, 'Everyday')).toContainText('฿3,330')

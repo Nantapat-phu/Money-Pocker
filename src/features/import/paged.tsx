@@ -19,7 +19,7 @@ export function Paged<T>({ items, children }: { items: T[]; children: (item: T) 
       <ul ref={list} className="lines">{items.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map(children)}</ul>
       {count > 1 && (
         <nav className="row list-pages" aria-label={t('Pages')}>
-          <p className="sub">{t('{first} to {last} of {count} entries', { first: countOf(page * PER_PAGE + 1), last: countOf(Math.min(items.length, (page + 1) * PER_PAGE)), count: countOf(items.length) })}</p>
+          <p className="sub">{t('{first} to {last} of {count} transactions', { first: countOf(page * PER_PAGE + 1), last: countOf(Math.min(items.length, (page + 1) * PER_PAGE)), count: countOf(items.length) })}</p>
           <Pager
             page={page}
             count={count}

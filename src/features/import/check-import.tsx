@@ -41,14 +41,14 @@ export function CheckImport({ batch, unsure, onUndone, onMore }: Props) {
     <Cards>
       {isDone ? (
         <section className="import-banner is-done" role="status">
-          <div className="main"><h2>{t('Every entry is checked')}</h2><p>{t('Overview, limits and the forecast already count them.')}</p></div>
+          <div className="main"><h2>{t('Every transaction is checked')}</h2><p>{t('Overview, limits and the forecast already count them.')}</p></div>
           <Link className="button is-primary" href={`${base}/overview`}>{t('Go to Overview')}</Link>
         </section>
       ) : (
         <section className="import-banner" role="alert">
           <span className="import-icon" aria-hidden>!</span>
           <div className="main">
-            <h2>{entries.length === 1 ? t('Imported 1 entry. Please check it yourself.') : t('Imported {count} entries. Please check them yourself.', { count: countOf(entries.length) })}</h2>
+            <h2>{entries.length === 1 ? t('Imported 1 transaction. Please check it yourself.') : t('Imported {count} transactions. Please check them yourself.', { count: countOf(entries.length) })}</h2>
             <p>{t('Dates, amounts and categories were filled in automatically and can be wrong. Go through the list once before you trust the numbers.')}</p>
           </div>
           {undo}
@@ -58,7 +58,7 @@ export function CheckImport({ batch, unsure, onUndone, onMore }: Props) {
         <div className="row at-top">
           <div>
             <h2 className="import-title" aria-live="polite">{t('{done} of {count} checked', { done: countOf(checked), count: countOf(entries.length) })}</h2>
-            <p className="sub">{t('Tick an entry when it is right. Press Edit to change the rest.')}</p>
+            <p className="sub">{t('Tick a transaction when it is right. Press Edit to change the rest.')}</p>
           </div>
           <button type="button" className="button" disabled={isDone || isSaving} onClick={() => save('tickAllImported', { id: batch.id })}>{t('Tick all')}</button>
         </div>

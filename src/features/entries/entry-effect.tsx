@@ -48,7 +48,7 @@ export function EntryEffect({ form, effect, opened, isDone, dayNote }: Props) {
   return (
     <section className={cx('card is-roomy entry-effect', isOver ? 'is-orange' : 'is-dark')}>
       <HowTitle title={dayNote ? t('Saved') : isDone ? t('Now') : t('After you save')}>
-        <p>{t('The numbers count this entry as if it is saved. Overview shows what the forecast is made of.')}</p>
+        <p>{t('The numbers count this transaction as if it is saved. Overview shows what the forecast is made of.')}</p>
       </HowTitle>
       <p className="effect-text" aria-live="polite">{dayNote ?? about()}</p>
       {isLimit && (

@@ -53,7 +53,7 @@ export function addEntry(ledger: Ledger, input: EntryInput & { /** Counts now, a
 
 export function editEntry(ledger: Ledger, input: EntryInput & { opened: Transaction }, today: Day): Change[] {
   const { opened } = input
-  refuseIf(!isPlainEntry(find(ledger, 'transactions', opened?.id)), msg('This entry cannot be changed here.'))
+  refuseIf(!isPlainEntry(find(ledger, 'transactions', opened?.id)), msg('This transaction cannot be changed here.'))
   const entry = entryIn(ledger, input, today, opened)
   refuseIf(opened.subscription_id !== null && entry.kind !== 'expense', msg('This pays for a subscription, so it stays an expense. You can delete it instead.'))
   // what is no longer an expense no longer pays for a plan
@@ -72,7 +72,7 @@ export function deleteEntry(ledger: Ledger, input: { id: number }): Change[] {
 /** What a counted balance was off by. It keeps its direction. */
 export function editAdjustment(ledger: Ledger, input: { opened: Transaction; name: string; amount: string; accountId: number; note?: string }): Change[] {
   const { opened } = input
-  refuseIf(find(ledger, 'transactions', opened?.id).kind !== 'adjustment', msg('This entry cannot be changed here.'))
+  refuseIf(find(ledger, 'transactions', opened?.id).kind !== 'adjustment', msg('This transaction cannot be changed here.'))
   const form = read(input)
   const accountId = form.id('accountId')
   const amount = form.amount('amount')
@@ -95,9 +95,9 @@ export function markCorrect(ledger: Ledger, input: { id: number }): Change[] {
 export function noSpendingToday(ledger: Ledger, input: { day?: Day }, today: Day): Change[] {
   const day = input.day === undefined ? today : pastDay({ day: input.day }, today)
   const count = ledger.transactions.filter((t) => t.kind === 'expense' && t.happened_on === day).length
-  refuseIf(count > 0 && day !== today, msg('That day has entries already, so it is not a no-spending day.'))
-  refuseIf(count === 1, msg('Today already has 1 entry, so it is not a no-spending day.'))
-  refuseIf(count > 1, msg('Today already has {count} entries, so it is not a no-spending day.'), { count })
+  refuseIf(count > 0 && day !== today, msg('That day has transactions already, so it is not a no-spending day.'))
+  refuseIf(count === 1, msg('Today already has 1 transaction, so it is not a no-spending day.'))
+  refuseIf(count > 1, msg('Today already has {count} transactions, so it is not a no-spending day.'), { count })
   return ledger.no_spend_days.some((d) => d.day === day) ? [] : [insert('no_spend_days', { day })]
 }
 

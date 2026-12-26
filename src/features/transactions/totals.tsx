@@ -41,7 +41,7 @@ export function WeekTotals({ list: { weeks, week, kind }, onChange }: Omit<Props
   return (
     <section className="card list-weeks">
       <h2>{kind === 'income' ? t('Income by week') : kind === 'transfer' ? t('Transfers by week') : t('Spending by week')}</h2>
-      <p className="sub note">{highest >= 0 && weeks.length > 1 ? t('Week {number} is the highest. Choose one to see its entries.', { number: highest + 1 }) : t('Choose one to see only its entries.')}</p>
+      <p className="sub note">{highest >= 0 && weeks.length > 1 ? t('Week {number} is the highest. Choose one to see its transactions.', { number: highest + 1 }) : t('Choose one to see only its transactions.')}</p>
       <div role="group" aria-label={t('Weeks')} className="total-rows">
         {weeks.map((w, i) => (
           <button key={w.start} type="button" aria-pressed={w === week} onClick={() => onChange({ week: w === week ? null : w.start })}>
@@ -62,7 +62,7 @@ export function CategoryTotals({ list: { categories }, filter, onChange }: Props
   return (
     <section className="card list-categories">
       <h2>{t('By category')}</h2>
-      <p className="sub note">{t('Choose one to see only its entries.')}</p>
+      <p className="sub note">{t('Choose one to see only its transactions.')}</p>
       <div className="total-rows">
         {categories.map(({ category, total }) => (
           <button key={category.id} type="button" aria-pressed={category.id === filter.categoryId} onClick={() => onChange({ categoryId: category.id === filter.categoryId ? null : category.id })}>

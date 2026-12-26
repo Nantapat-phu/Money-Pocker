@@ -255,7 +255,7 @@ describe('categories and accounts', () => {
 describe('rows that are there already', () => {
   test('IMP-14 a row that is already in the site is left out', () => {
     const rows = preview([['22/11/2026', 'chicken rice ', '', -65, '', ''], ['21/11/2026', 'chicken rice', '', -65, '', '']])
-    expect(rows.map((row) => said(row.problem))).toEqual(['Already in your entries.', null])
+    expect(rows.map((row) => said(row.problem))).toEqual(['Already in your transactions.', null])
   })
   test('IMP-15 two equal rows inside one file both come in, with a note', () => {
     const bts: Cell[] = ['23/10/2026', 'BTS', '', -45, '', '']
@@ -266,14 +266,14 @@ describe('rows that are there already', () => {
     const rows = preview([['1/11/2026', '', '', -65, '', '']], { chosen: { 0: CATEGORY.Shopping! } })
     expect(rows[0]).toMatchObject({ name: 'Shopping', problem: null })
     const after = applyChanges(nov, importEntries(nov, { fileName: 'a.csv', lastBatchId: 0, rows: rows.map(asInput) }, TODAY))
-    expect(said(one(['1/11/2026', '', '', -65, '', ''], { ledger: after }).problem)).toBe('Already in your entries.')
+    expect(said(one(['1/11/2026', '', '', -65, '', ''], { ledger: after }).problem)).toBe('Already in your transactions.')
   })
   test('IMP-24 the same file again adds nothing, and one more of the same does', () => {
     const bts: Cell[] = ['23/10/2026', 'BTS', '', -45, '', '']
     const ready = preview([bts, bts])
     const after = applyChanges(nov, importEntries(nov, { fileName: 'a.csv', lastBatchId: 0, rows: ready.map(asInput) }, TODAY))
-    expect(preview([bts, bts], { ledger: after }).map((row) => said(row.problem))).toEqual(Array(2).fill('Already in your entries.'))
-    expect(preview([bts, bts, bts], { ledger: after }).map((row) => said(row.problem))).toEqual(['Already in your entries.', 'Already in your entries.', null])
+    expect(preview([bts, bts], { ledger: after }).map((row) => said(row.problem))).toEqual(Array(2).fill('Already in your transactions.'))
+    expect(preview([bts, bts, bts], { ledger: after }).map((row) => said(row.problem))).toEqual(['Already in your transactions.', 'Already in your transactions.', null])
   })
   test('a row without a name is called after its category, and a long name is cut', () => {
     expect(one(['1/11/2026', '', 'Food', -5, '', '']).name).toBe('Food')

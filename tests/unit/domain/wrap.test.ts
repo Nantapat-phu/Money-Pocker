@@ -26,7 +26,7 @@ describe('the pictures of a month', () => {
     expect(wrap.top.map(({ day, category }) => [day, category.name])).toEqual([['2026-11-01', 'Rent'], ['2026-11-05', 'Installments']])
     const words = wordsOf(wrap, speech, false)
     expect(words.when).toBe('1 to 22 November 2026')
-    expect(words.cover).toEqual({ title: 'My November money', text: '57 entries so far. Here is where it went.' })
+    expect(words.cover).toEqual({ title: 'My November money', text: '57 transactions so far. Here is where it went.' })
     expect(words.days.title).toBe('Two days took 32%')
     expect(words.kept).toMatchObject({ title: 'I kept so far', share: '24%', pill: null })
   })
@@ -59,7 +59,7 @@ describe('the pictures of a month', () => {
   })
   test('one day and one entry have their own words', () => {
     const words = wordsOf(story([entry('2026-11-02', 90, 'Food')]), speech, false)
-    expect(words.cover.text).toBe('1 entry in 30 days. Here is where it went.')
+    expect(words.cover.text).toBe('1 transaction in 30 days. Here is where it went.')
     expect(words.days).toMatchObject({ title: 'One day took all of it', text: '2 Nov was mostly for Food. I spent nothing on 29 days.' })
     expect(words.most.text).toBe('I paid for it once in November.')
     expect(words.often.rows).toEqual([{ count: '1', text: 'time for Food' }])

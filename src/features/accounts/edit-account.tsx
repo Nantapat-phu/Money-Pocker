@@ -40,7 +40,7 @@ export function EditAccount({ account, onClose }: { account: Account; onClose: (
               account.kind !== 'cash' && <Field label={t('Bank or app, if you like')} value={bank} onChange={(e) => setBank(e.target.value)} maxLength={40} error={wrong('bank')} />
             )}
           </div>
-          <p className="form-note sub note">{t('The new name shows on past entries too.')}</p>
+          <p className="form-note sub note">{t('The new name shows on past transactions too.')}</p>
           {!isCredit && !account.is_main && (
             <button type="button" className="link-button" disabled={isSaving} onClick={() => save('makeMain', { id: account.id })}>{t('Use as my main account')}</button>
           )}

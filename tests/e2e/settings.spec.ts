@@ -21,7 +21,7 @@ test.describe('categories', () => {
     await page.getByLabel('What it is for, optional').fill('Novels')
     await page.getByRole('button', { name: 'Save category' }).click()
     await expect(notice(page)).toHaveText('Added Books.')
-    await expect(line(page, 'Books')).toContainText('0 entries, limit ฿400')
+    await expect(line(page, 'Books')).toContainText('0 transactions, limit ฿400')
     await expect(line(page, 'Books')).toContainText('Novels')
   })
   test('CAT-06 a new name changes nothing else', async ({ page }) => {
@@ -44,8 +44,8 @@ test.describe('categories', () => {
     await edit(page, 'Drinks')
     await page.getByRole('button', { name: 'Remove category' }).click()
     await page.getByRole('button', { name: 'Move and remove' }).click()
-    await expect(page.getByText('Choose the category its entries move to.')).toBeVisible()
-    await page.getByRole('combobox', { name: 'Move its entries to' }).click()
+    await expect(page.getByText('Choose the category its transactions move to.')).toBeVisible()
+    await page.getByRole('combobox', { name: 'Move its transactions to' }).click()
     await expect(page.getByRole('option', { name: 'Food' })).toBeVisible()
     await expect(page.getByRole('option', { name: 'Wages' })).toHaveCount(0)
     await page.getByRole('option', { name: 'Food' }).click()
@@ -56,7 +56,7 @@ test.describe('categories', () => {
   test('CAT-13 an unused category only asks for confirmation', async ({ page }) => {
     await edit(page, 'Travel')
     await page.getByRole('button', { name: 'Remove category' }).click()
-    await expect(page.getByRole('combobox', { name: 'Move its entries to' })).toHaveCount(0)
+    await expect(page.getByRole('combobox', { name: 'Move its transactions to' })).toHaveCount(0)
     await page.getByRole('button', { name: 'Cancel' }).click()
     await expect(line(page, 'Travel')).toBeVisible()
     await page.getByRole('button', { name: 'Remove category' }).click()
@@ -271,7 +271,7 @@ test('SET-20 Settings explains itself only where that helps', async ({ page }) =
   await button.hover()
   await expect(wants.getByRole('tooltip')).toHaveText('Nice to have. You could skip or delay it.')
   // how many entries there are stays on every line
-  for (const text of await page.locator('.category-group li small').allInnerTexts()) expect(text).toMatch(/^(1 entry|\d+ entries)(, limit ฿[\d,]+)?$/)
-  await expect(line(page, 'Food').locator('small')).toHaveText(/entries, limit ฿/)
+  for (const text of await page.locator('.category-group li small').allInnerTexts()) expect(text).toMatch(/^(1 transaction|\d+ transactions)(, limit ฿[\d,]+)?$/)
+  await expect(line(page, 'Food').locator('small')).toHaveText(/transactions, limit ฿/)
   await expect(line(page, 'Food').locator('.main')).not.toBeEmpty()
 })

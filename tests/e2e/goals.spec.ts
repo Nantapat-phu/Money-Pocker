@@ -177,6 +177,30 @@ test('GOL-27 the colours of the limits are explained above them, and are chosen 
   await expect(card.getByRole('button', { name: /is a (want|need)/ })).toHaveCount(0)
   await expect(card.getByRole('link', { name: 'Edit categories' })).toHaveAttribute('href', '/demo/settings#categories')
 })
+test('GOL-30 categories without a limit and without spending wait behind one button', async ({ page }) => {
+  await openDemo(page, 'goals')
+  const card = page.locator('.monthly-limits')
+  const names = card.locator('li > b')
+  await expect(names).toHaveCount(13)
+  await expect(card).not.toContainText('Travel')
+  await card.getByRole('button', { name: 'Show 5 more without a limit' }).click()
+  await expect(names).toHaveCount(18)
+  // a row that gets a limit stays when the others go
+  await card.getByRole('listitem').filter({ hasText: 'Travel' }).getByRole('button').last().click()
+  await card.getByRole('button', { name: 'Show fewer categories' }).click()
+  await expect(names).toHaveCount(14)
+  await expect(card).toContainText('Travel')
+  await expect(card.getByRole('button', { name: 'Show 4 more without a limit' })).toBeVisible()
+  // and it stays when the limit is taken away again
+  await card.getByRole('listitem').filter({ hasText: 'Travel' }).getByRole('button').first().click()
+  await expect(card.getByRole('listitem').filter({ hasText: 'Travel' })).toContainText('No limit')
+  await expect(names).toHaveCount(14)
+  // before the first limit nothing is hidden, because every row is a choice
+  await signIn(page)
+  await page.goto('/goals')
+  await expect(names).toHaveCount(18)
+  await expect(card.locator('.text-button')).toHaveCount(0)
+})
 test('a new user sees what to do', async ({ page }) => {
   await signIn(page)
   await page.goto('/goals')

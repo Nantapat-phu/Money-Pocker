@@ -95,20 +95,20 @@ export function ContributionSlide({ data }: Props) {
     <>
       <div className="row at-top">
         <div>
-          <h2>{t('Entries per day')}</h2>
+          <h2>{t('Transactions per day')}</h2>
           <p className="sub note">{t('{from} to {to}', { from: dates.long(logged[0]!.day), to: dates.long(data.today) })}</p>
         </div>
-        <p className="slide-count"><span className="huge"><RollingNumber fromZero value={sum(logged, (d) => d.count)} format={whole} /></span><br /><span className="sub note">{t('Entries in total')}</span></p>
+        <p className="slide-count"><span className="huge"><RollingNumber fromZero value={sum(logged, (d) => d.count)} format={whole} /></span><br /><span className="sub note">{t('Transactions in total')}</span></p>
       </div>
       <HeatGrid days={logged} />
       <p className="slide-scale"><HeatScale /></p>
       <div className="slide-habits">
         <dl>
-          <div><dd className="big"><RollingNumber fromZero value={logged.filter((d) => d.count).length} format={whole} /></dd><dt className="sub note">{t('Days with an entry')}</dt></div>
+          <div><dd className="big"><RollingNumber fromZero value={logged.filter((d) => d.count).length} format={whole} /></dd><dt className="sub note">{t('Days with a transaction')}</dt></div>
           <div><dd className="big"><RollingNumber fromZero value={longestRun(logged.map((d) => d.count))} format={whole} /></dd><dt className="sub note">{t('Longest run of days')}</dt></div>
         </dl>
         <div className="slide-bars">
-          <p className="sub note">{t('Entries by day of the week')}</p>
+          <p className="sub note">{t('Transactions by day of the week')}</p>
           <div>
             {byWeekday.map(({ weekday, count }, i) => (
               <div key={weekday}>
@@ -192,7 +192,7 @@ export function LatestSlide({ data }: Props) {
   const latest = [...data.entries].reverse().slice(0, 8)
   return (
     <>
-      <div className="row"><h2>{t('Latest entries')}</h2><span className="sub">{t('Today, {day}', { day: dates.long(data.today) })}</span></div>
+      <div className="row"><h2>{t('Latest transactions')}</h2><span className="sub">{t('Today, {day}', { day: dates.long(data.today) })}</span></div>
       <ul className="lines slide-list is-latest">
         {latest.map((e, i) => (
           <li key={e.id} style={{ '--delay': `${i ? 60 + i * 50 : 550}ms` }}>

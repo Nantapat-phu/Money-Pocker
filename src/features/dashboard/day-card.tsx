@@ -43,7 +43,7 @@ export function DayCard({ day, view, now }: { day: Day; view: CalendarView; /** 
         {totals || (view === 'income' ? t('No income on this day.') : view === 'spending' || onDay.length ? t('No spending on this day.') : isMarked ? t('You marked this as a day without spending.') : t('Nothing logged on this day.'))}
       </p>
       {shown.length > 0 && (
-        <ul key={day} className="lines" tabIndex={0} aria-label={t('Entries of {date}', date)}>
+        <ul key={day} className="lines" tabIndex={0} aria-label={t('Transactions of {date}', date)}>
           {shown.map((entry) => {
             const { name, emoji, isWant, about, amount, isIn } = entryAbout(entry)
             return (

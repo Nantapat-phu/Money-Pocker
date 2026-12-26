@@ -13,7 +13,7 @@ The forecast works out the Wants expected by the end of the month. The model is 
 | FCT-05 | J1 | unit | A large unpaid want subscription is not missed | 28 days gone, wants 140, 2 days left, a subscription of 219 due on 29 Nov | 219 more, not 10. Wants by the end of the month are 359 |
 | FCT-06 | J1, N5 | unit | Before a payday, income uses last month's total | On 10 Nov, 8,000 recorded, payday on the 20th, last month 12,500. Then on 21 Nov with nothing more recorded | 12,500, then 8,000 |
 | FCT-07 | J1 | unit | The first and last day of the month work | On 1 Nov with no wants yet. Then on 30 Nov with wants of 2,000 | 0, then 2,000. No division by zero |
-| FCT-08 | J1 | demo | The page says where the number comes from | Open Overview with an ML forecast of 145 days, then with the formula | "ML, from 145 days of entries", then "Daily average", with a line on when ML takes over |
+| FCT-08 | J1 | demo | The page says where the number comes from | Open Overview with an ML forecast of 145 days, then with the formula | "from 145 days of transactions", then "Your daily average takes them to", with a line on when the forecast gets more exact |
 | FCT-09 | J2 | py | Under 60 days of data uses the formula | First entry 59 days ago, then 60 days ago, with ML more accurate both times | Formula, then ML |
 | FCT-10 | J2 | py | ML is used only when it beats the formula | Average error of ML 119, 120 and 121 against 120 for the formula, with 90 days of data | ML, formula, formula |
 | FCT-11 | J2 | py | The backtest never looks ahead | Get the test forecast for 10 Oct. Change every entry after 10 Oct and get it again | The same number |

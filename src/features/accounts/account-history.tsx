@@ -22,7 +22,7 @@ export function AccountHistory({ onClose }: { onClose: () => void }) {
     <Dialog title={t('Account history')} onClose={onClose}>
       {(close) => (
         <>
-          <p className="sub">{t('Accounts you removed are kept here with all their entries.')}</p>
+          <p className="sub">{t('Accounts you removed are kept here with all their transactions.')}</p>
           <ul className="lines account-history">
             {removed.map((account) => <RemovedAccount key={account.id} account={account} onBack={(name) => setBack(tName(name))} />)}
           </ul>

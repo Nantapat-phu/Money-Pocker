@@ -49,7 +49,7 @@ export function undoImport(ledger: Ledger, input: { id: number }): Change[] {
 /** Ticks one entry of a file as right, or takes that back. */
 export function tickImported(ledger: Ledger, input: { id: number; isRight: boolean }): Change[] {
   const entry = find(ledger, 'transactions', input.id)
-  refuseIf(entry.import_batch_id === null, msg('This entry cannot be changed here.'))
+  refuseIf(entry.import_batch_id === null, msg('This transaction cannot be changed here.'))
   return entry.to_check === !input.isRight ? [] : [edit('transactions', entry, { to_check: !input.isRight })]
 }
 export function tickAllImported(ledger: Ledger, input: { id: number }): Change[] {
@@ -60,7 +60,7 @@ export function tickAllImported(ledger: Ledger, input: { id: number }): Change[]
 export function moveImported(ledger: Ledger, input: { opened: Transaction; categoryId: number }): Change[] {
   const { opened, categoryId } = input
   const { import_batch_id, kind } = find(ledger, 'transactions', opened?.id)
-  refuseIf(import_batch_id === null, msg('This entry cannot be changed here.'))
+  refuseIf(import_batch_id === null, msg('This transaction cannot be changed here.'))
   refuseIf(!ledger.categories.some((c) => c.id === categoryId && c.kind === kind && !c.is_hidden), msg('Choose a category.'))
   return [edit('transactions', opened, { category_id: categoryId })]
 }

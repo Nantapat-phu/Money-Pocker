@@ -18,9 +18,9 @@ const EVERY = {
   monthly: msg('What you spent and what is left, at the end of each month.'),
 }
 const BACKUP = new Map([
-  [1, msg('An Excel file with every entry, at the start of each month.')],
-  [3, msg('An Excel file with every entry, at the start of January, April, July and October.')],
-  [6, msg('An Excel file with every entry, at the start of January and July.')],
+  [1, msg('An Excel file with every transaction, at the start of each month.')],
+  [3, msg('An Excel file with every transaction, at the start of January, April, July and October.')],
+  [6, msg('An Excel file with every transaction, at the start of January and July.')],
 ])
 const asForm = (p: Profile, language: string): EmailInput => ({
   // it follows the website until another one is chosen
