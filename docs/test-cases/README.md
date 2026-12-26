@@ -10,9 +10,9 @@
 | [Quick add](quick-add.md) | QCK | 27 |
 | [Guessing, odd amounts and repeating costs](smart-help.md) | GES | 26 |
 | [Categories](categories.md) | CAT | 15 |
-| [Overview and Insights pages](overview.md) | OVW | 49 |
+| [Overview and Insights pages](overview.md) | OVW | 51 |
 | [Forecast](forecast.md) | FCT | 21 |
-| [Goals and limits](goals.md) | GOL | 29 |
+| [Goals and limits](goals.md) | GOL | 30 |
 | [Subscriptions](subscriptions.md) | SUB | 24 |
 | [Installments](installments.md) | INS | 10 |
 | [Upcoming page](calendar.md) | CAL | 17 |
