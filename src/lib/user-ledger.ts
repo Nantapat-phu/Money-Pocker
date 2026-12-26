@@ -36,6 +36,7 @@ export async function loadLedger(): Promise<Ledger | null> {
 const REFUSALS: Record<string, string> = {
   changed_elsewhere: GONE,
   over_repaid: msg('That is more than what is left to pay back.'),
+  account_full: msg('One account cannot hold more than this. Delete what you no longer need first.'),
 }
 const UNIQUE_VIOLATION = '23505'
 
