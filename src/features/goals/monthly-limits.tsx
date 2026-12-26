@@ -19,10 +19,19 @@ import { LimitMeter, LimitPill } from './limit-use'
 const STEP = 50 * BAHT
 const PAUSE = 900
 
+/** Nothing was spent on it and it has no limit, so its row says nothing. */
+const isUnused = (use: LimitUse) => !use.limit && !use.spent
+
 export function MonthlyLimits({ period }: { period: Period }) {
   const { t } = useI18n()
   const { base, ledger } = useSite()
   const limits = limitsIn(ledger, period)
+  // Chosen when the page opens. Before the first limit every row is a choice, so nothing is folded.
+  const [folded, setFolded] = useState(() => new Set(limits.some((l) => l.limit) ? limits.filter(isUnused).map((l) => l.category.id) : []))
+  const [showsAll, setShowsAll] = useState(false)
+  const unused = limits.filter((l) => folded.has(l.category.id) && isUnused(l))
+  // a row that was used once stays, or it would go away while its limit is changed back
+  if (unused.length < folded.size) setFolded(new Set(unused.map((l) => l.category.id)))
   const totals = (necessity: string) => {
     const rows = limits.filter((l) => l.category.necessity === necessity)
     return { spent: baht(sum(rows, (l) => l.spent)), limit: baht(sum(rows, (l) => l.limit ?? 0)) }
@@ -43,8 +52,9 @@ export function MonthlyLimits({ period }: { period: Period }) {
       </p>
       <ul>
         <LimitRow use={spendingUse(ledger, period, null)} category={null} month={period.month} />
-        {limits.map(({ category, isPaid, ...use }) => <LimitRow key={category.id} use={use} category={category} isPaid={isPaid} month={period.month} />)}
+        {limits.filter((l) => showsAll || !unused.includes(l)).map(({ category, isPaid, ...use }) => <LimitRow key={category.id} use={use} category={category} isPaid={isPaid} month={period.month} />)}
       </ul>
+      {unused.length > 0 && <button type="button" className="text-button" aria-expanded={showsAll} onClick={() => setShowsAll(!showsAll)}>{showsAll ? t('Show fewer categories') : unused.length === 1 ? t('Show 1 more without a limit') : t('Show {n} more without a limit', { n: unused.length })}</button>}
     </section>
   )
 }
