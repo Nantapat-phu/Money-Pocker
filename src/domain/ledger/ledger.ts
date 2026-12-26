@@ -66,3 +66,6 @@ export function longestRun(counts: number[]) {
 
 /** The newest file that was imported. */
 export const lastBatch = ({ import_batches }: Ledger) => import_batches.reduce((last, batch) => Math.max(last, batch.id), 0)
+
+/** Nothing was bought or earned yet. Setting a balance is only getting ready. */
+export const isNew = ({ transactions }: Ledger) => transactions.every((entry) => entry.kind === 'adjustment')

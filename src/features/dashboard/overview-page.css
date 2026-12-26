@@ -86,6 +86,10 @@ button.calendar-day[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--col
 .money-card .lines > li { flex: 1 0 auto; padding: 0.9375rem 0; }
 .money-loans { padding-top: 1rem; }
 
+/* as tall as the card beside it */
+.start-here .lines { display: flex; flex: 1; flex-direction: column; margin-top: 0.5rem; }
+.start-here .lines > li { flex: 1 0 auto; }
+
 .coming-up ul { display: flex; flex: 1; flex-direction: column; margin-top: 0.5rem; }
 .coming-up li { flex: 0 1 25%; }
 
@@ -94,7 +98,7 @@ button.calendar-day[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--col
   .greeting-room .lead { font-size: 1.75rem; }
 }
 @media (max-width: 1240px) {
-  .dashboard > .greeting { grid-column: 1 / -1; }
+  .dashboard > :is(.greeting, .start-here) { grid-column: 1 / -1; }
 }
 @media (max-width: 1240px) and (min-width: 901px) {
   .dashboard > :is(.week-card, .forecast-card) { grid-column: span 6; }

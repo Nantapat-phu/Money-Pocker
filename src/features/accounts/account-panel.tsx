@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { accountDays, holdsMoney, isCardPayment, mainAccount, movesOf } from '@/domain/ledger/accounts'
 import { accountBalances, entriesIn } from '@/domain/ledger/ledger'
@@ -26,7 +27,7 @@ export function AccountPanel({ account }: { account: Account }) {
   const { t, tName, dates } = useI18n()
   const { base, ledger, today } = useSite()
   const { save, isSaving, problem } = useSave()
-  const [open, setOpen] = useState<'edit' | 'adjust' | 'remove' | null>(null)
+  const [open, setOpen] = useState<'edit' | 'adjust' | 'remove' | null>(useSearchParams().has('adjust') ? 'adjust' : null)
   const [picked, setPicked] = useState<number | null>(null)
   const isCredit = !holdsMoney(account)
   const month = periodOf(today, ledger.profile.month_start_day)

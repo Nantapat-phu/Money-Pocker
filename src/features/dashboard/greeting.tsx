@@ -6,7 +6,7 @@ import { activeAccounts, haveAndOwe, holdsMoney } from '@/domain/ledger/accounts
 import { hourInThailand } from '@/domain/dates'
 import type { Outlook } from '@/domain/insights/forecast'
 import { roomADay } from '@/domain/insights/insights'
-import { entriesIn, totalBalance } from '@/domain/ledger/ledger'
+import { entriesIn, isNew, totalBalance } from '@/domain/ledger/ledger'
 import { BAHT } from '@/domain/money'
 import { pockerMood, type Mood } from '@/domain/insights/mood'
 import { baht } from '@/i18n/format'
@@ -37,7 +37,7 @@ export function Greeting({ now }: { now: Outlook }) {
   const hour = useSyncExternalStore(never, () => hourInThailand(), () => null)
   const logged = ledger.transactions.filter((entry) => entry.happened_on === today).length
   const total = useMemo(() => totalBalance(ledger), [ledger])
-  const mood = pockerMood({ total, saving: now.saving, goal: ledger.profile.saving_goal, hasEntries: entriesIn(ledger.transactions, now.period).length > 0 })
+  const mood = pockerMood({ total, saving: now.saving, goal: ledger.profile.saving_goal, hasEntries: !isNew(ledger) && entriesIn(ledger.transactions, now.period).length > 0 })
   const lines = usePockerLines({ mood, total, now, logged })
   const cheer = (picture: HTMLElement) => {
     if (mood === 'angry') stamp(picture)

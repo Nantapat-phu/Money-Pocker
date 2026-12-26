@@ -35,12 +35,13 @@ const opening = (entry: Transaction): State => ({
   hasChosen: true, opened: entry,
 }) // prettier-ignore
 
-/** What a link to the form asks for: an entry to change, or a transfer from an account. */
+/** What a link to the form asks for: an entry to change, income, or a transfer from an account. */
 function linked(params: URLSearchParams, { accounts, transactions }: Ledger): State {
   const entry = transactions.find((e) => e.id === Number(params.get('edit')))
   if (entry && isPlainEntry(entry)) return opening(entry)
   const from = activeAccounts(accounts).find((a) => a.id === Number(params.get('from')))
-  return { ...NEW, form: { ...(params.get('kind') === 'transfer' && { kind: 'transfer' }), ...(from && { accountId: from.id }) } }
+  const kind = (['income', 'transfer'] as const).find((k) => k === params.get('kind'))
+  return { ...NEW, form: { ...(kind && { kind }), ...(from && { accountId: from.id }) } }
 }
 
 /** The Add transaction form: what is in it, which entry it changes, and whether it was just saved. */

@@ -4,6 +4,7 @@ import { addMonths } from '@/domain/dates'
 import { lessADay, type Outlook } from '@/domain/insights/forecast'
 import { limitsIn, spendingUse } from '@/domain/insights/limits'
 import type { Mood } from '@/domain/insights/mood'
+import { isNew } from '@/domain/ledger/ledger'
 import { BAHT } from '@/domain/money'
 import { unpaidUntil } from '@/domain/calendar/schedule'
 import type { Satang } from '@/domain/types'
@@ -21,7 +22,7 @@ export function usePockerLines({ mood, total, now, logged }: { mood: Mood; total
   const { missing, isReachable } = useMemo(() => cutPlan(ledger, now), [ledger, now])
   const due = useMemo(() => unpaidUntil(ledger, addMonths(today, 1), today).find((d) => !d.isIncome && d.kind !== 'loan'), [ledger, today])
 
-  if (!ledger.transactions.length) return [t('Hello. Add your first entry and I will do the sums.'), t('A coffee counts too. Log the small things.'), t('Set a goal and I will tell you how far it is.')]
+  if (isNew(ledger)) return [t('Hello. Add your first transaction and I will do the sums.'), t('A coffee counts too. Log the small things.'), t('Set a goal and I will tell you how far it is.')]
   const over = limits.filter((l) => l.state === 'over').sort((a, b) => b.spent - b.limit! - (a.spent - a.limit!))[0]?.category
   const thanks = logged > 1 ? t('{n} things logged today. Thank you.', { n: logged }) : logged ? t('1 thing logged today. Thank you.') : t('Nothing logged today yet. Did you buy anything?')
   const limitLine = all.state === 'over' ? t('We are {amount} over the limit for all spending.', { amount: baht(all.spent - all.limit!) }) : over ? t('{category} is over its limit. Skip it this week?', { category: tName(over.name) }) : all.limit || limits.some((l) => l.limit) ? t('No limit passed this month. Nice work.') : t('Give a category a limit and I will watch it.')

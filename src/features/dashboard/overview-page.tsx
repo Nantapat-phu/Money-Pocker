@@ -16,6 +16,7 @@ import { ForecastCard } from './forecast-card'
 import { Greeting } from './greeting'
 import { MonthCalendar, type CalendarView } from './month-calendar'
 import { MoneyCard } from './money-card'
+import { hasStarted, StartHere } from './start-here'
 import { useMonth } from './use-month'
 import { WeekCard } from './week-card'
 import './dashboard.css'
@@ -47,15 +48,21 @@ export function OverviewPage() {
       </header>
       <Cards className="dashboard">
         <Greeting now={shown.now} />
-        <WeekCard {...shown} />
-        <ForecastCard {...shown} onNow={backToNow} />
-        <ComingUp />
-        {/* on the first of a month the last day with entries is in the month before */}
-        <MonthCalendar {...shown} picked={isWithin(day, period) ? day : today} onPick={setPicked} view={view} onView={setView} />
-        <div className="stack overview-side" style={{ '--span': 4 }}>
-          <DayCard day={day} view={view} now={isNow && day === latest ? shown.now : null} />
-          <MoneyCard />
-        </div>
+        {hasStarted(ledger) ? (
+          <>
+            <WeekCard {...shown} />
+            <ForecastCard {...shown} onNow={backToNow} />
+            <ComingUp />
+            {/* on the first of a month the last day with entries is in the month before */}
+            <MonthCalendar {...shown} picked={isWithin(day, period) ? day : today} onPick={setPicked} view={view} onView={setView} />
+            <div className="stack overview-side" style={{ '--span': 4 }}>
+              <DayCard day={day} view={view} now={isNow && day === latest ? shown.now : null} />
+              <MoneyCard />
+            </div>
+          </>
+        ) : (
+          <StartHere />
+        )}
       </Cards>
     </>
   )
