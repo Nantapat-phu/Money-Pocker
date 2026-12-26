@@ -18,6 +18,8 @@ export function writeDemo(today: Day, ledger: Ledger) {
     // full or blocked: the demo goes on without it
   }
 }
+/** The server draws the frame in English with small letters. Runs before it is seen, and hides it when the kept demo is not like that. */
+export const HIDE_WRONG_WORDS = `try{if(/"language":"th"|"ui_size":"large"/.test(sessionStorage.${KEY}))document.currentScript.parentNode.style.visibility='hidden'}catch{}`
 export function forgetDemo() {
   try {
     sessionStorage.removeItem(KEY)

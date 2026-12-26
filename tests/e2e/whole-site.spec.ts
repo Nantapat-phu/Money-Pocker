@@ -398,7 +398,7 @@ test.describe('on a phone without scripts', () => {
     await page.goto('/demo/overview')
     await expect(page.getByText('You are in the demo.')).toBeVisible()
     await expect(page.locator('.top-brand')).toBeVisible()
-    await expect(page.locator('.tab-bar').getByRole('link', { name: 'Transactions' })).toBeVisible()
+    await expect(page.locator('.tab-bar').getByText('Transactions')).toBeVisible()
     await expect(page.locator('main .card').first()).toBeInViewport()
   })
 })
@@ -418,6 +418,25 @@ test('WEB-38 nothing in sight jumps when the numbers of the demo come', async ({
     const shift = await page.evaluate(() => (window as unknown as { shifts: number[] }).shifts.reduce((all, one) => all + one, 0))
     expect(shift, section).toBeLessThan(0.1)
   }
+})
+test('WEB-38 a demo in Thai does not show English words first', async ({ page }) => {
+  const isFrameSeen = async () => {
+    let go = () => {}
+    const held = new Promise<void>((done) => (go = done))
+    await page.route('**/*.js', async (route) => (await held, route.continue()))
+    await page.reload({ waitUntil: 'commit' })
+    await page.locator('main .card').first().waitFor({ state: 'attached' })
+    const isSeen = await page.getByText('You are in the demo.').isVisible()
+    go()
+    await expect(page.locator('main h1')).toBeVisible()
+    await page.unroute('**/*.js')
+    return isSeen
+  }
+  await openDemo(page, 'settings')
+  expect(await isFrameSeen()).toBe(true)
+  await useThai(page)
+  expect(await isFrameSeen()).toBe(false)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'th')
 })
 test('WEB-39 a list that is waiting to slide in does not make the page wider', async ({ page }) => {
   for (const width of [320, 375]) {

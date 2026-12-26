@@ -8,7 +8,7 @@ import { loadDictionary, type Dictionary } from '@/i18n/translate'
 import { EmptyCards } from '@/ui/page/empty-cards'
 import { Shell } from '../site/shell'
 import { SiteProvider } from '../site/site-provider'
-import { forgetDemo, readDemo, writeDemo } from './demo-storage'
+import { forgetDemo, HIDE_WRONG_WORDS, readDemo, writeDemo } from './demo-storage'
 import { DEMO_PROFILE, sampleLedger } from './sample-ledger'
 
 const USER = { id: 'demo', email: 'pocker@example.com' }
@@ -31,10 +31,18 @@ export function DemoSite({ children }: { children: ReactNode }) {
   const keep = useCallback((ledger: Ledger) => writeDemo(todayInThailand(), ledger), [])
   return (
     <SiteProvider key={start ? 'demo' : 'waiting'} mode="demo" user={USER} {...(start ?? WAITING)} onChange={keep}>
-      <Shell>{start ? children : <EmptyCards />}</Shell>
+      {start ? <Shell>{children}</Shell> : <Frame />}
     </SiteProvider>
   )
 }
+
+/** The page before its numbers. Nothing in it can be pressed yet, so no press and no place of the keyboard is lost. */
+const Frame = () => (
+  <div inert suppressHydrationWarning>
+    <script dangerouslySetInnerHTML={{ __html: HIDE_WRONG_WORDS }} />
+    <Shell><EmptyCards /></Shell>
+  </div>
+)
 
 /** Opening Sign in, or signing in from the demo, ends the demo, so the next one starts from the sample again. */
 export function EndDemo() {
