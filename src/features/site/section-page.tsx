@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
+import { EmptyCards } from '@/ui/page/empty-cards'
 import { isReady, PAGES } from './pages'
 import { isSection, SECTIONS } from './sections'
 
@@ -11,7 +12,7 @@ export async function SectionPage({ params }: Params) {
   const Page = isSection(section) ? PAGES[section] : undefined
   if (!Page) redirect('/overview')
   // what comes after the ? in the address is only known in the browser when a page of the demo is built
-  return <Suspense><Page /></Suspense>
+  return <Suspense fallback={<EmptyCards />}><Page /></Suspense>
 }
 export async function sectionMetadata({ params }: Params) {
   const { section } = await params

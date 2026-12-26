@@ -162,6 +162,8 @@ function earlierMonth(ago: number, total: number, lastDay: number): Entry[] {
 
 const spentFrom = (entries: Entry[], account: number) => sum(entries, (e) => (e.kind === 'expense' && e.account_id === account ? e.amount : 0)) / BAHT
 
+export const DEMO_PROFILE = { ...EMPTY_LEDGER.profile, display_name: 'Pocker' }
+
 export function sampleLedger(today: Day): Ledger {
   const thisMonth = firstOfMonth(today)
   const day = dayOfMonth(today)
@@ -206,7 +208,7 @@ export function sampleLedger(today: Day): Ledger {
 
   return {
     ...EMPTY_LEDGER,
-    profile: { ...EMPTY_LEDGER.profile, display_name: 'Pocker' },
+    profile: DEMO_PROFILE,
     paydays: [{ day: 1 }, { day: 20 }],
     accounts: withStartingBalances(transactions, thisMonth),
     cards: [

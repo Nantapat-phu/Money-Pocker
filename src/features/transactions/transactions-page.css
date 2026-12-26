@@ -86,7 +86,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .entry-days { animation: turn-list 0.24s var(--ease-out); }
 }
-@keyframes turn-list { from { opacity: 0; transform: translateX(calc(var(--from, 1) * 1.25rem)); } }
+/* no further than the margin of a phone, or the page gets wider while the list waits below the fold */
+@keyframes turn-list { from { opacity: 0; transform: translateX(calc(var(--from, 1) * 0.875rem)); } }
 @media (prefers-reduced-motion: reduce) {
   .total-bar, .total-rows button { transition: none; }
 }

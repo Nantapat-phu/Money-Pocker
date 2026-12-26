@@ -392,3 +392,38 @@ test('WEB-37 the title stands at the same height on every page', async ({ page }
   }
   expect(new Set(Object.values(heights)).size, JSON.stringify(heights)).toBe(1)
 })
+test.describe('on a phone without scripts', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 375, height: 667 } })
+  test('WEB-38 the demo shows its frame before any script', async ({ page }) => {
+    await page.goto('/demo/overview')
+    await expect(page.getByText('You are in the demo.')).toBeVisible()
+    await expect(page.locator('.top-brand')).toBeVisible()
+    await expect(page.locator('.tab-bar').getByRole('link', { name: 'Transactions' })).toBeVisible()
+    await expect(page.locator('main .card').first()).toBeInViewport()
+  })
+})
+test('WEB-38 nothing in sight jumps when the numbers of the demo come', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 })
+  await page.route('**/*.js', async (route) => {
+    await new Promise((go) => setTimeout(go, 200))
+    await route.continue()
+  })
+  await page.addInitScript(() => {
+    const shifts: number[] = ((window as unknown as { shifts: number[] }).shifts = [])
+    new PerformanceObserver((list) => list.getEntries().forEach((entry) => shifts.push((entry as unknown as { value: number }).value))).observe({ type: 'layout-shift', buffered: true })
+  })
+  for (const section of SECTIONS) {
+    await openDemo(page, section)
+    await page.waitForTimeout(500)
+    const shift = await page.evaluate(() => (window as unknown as { shifts: number[] }).shifts.reduce((all, one) => all + one, 0))
+    expect(shift, section).toBeLessThan(0.1)
+  }
+})
+test('WEB-39 a list that is waiting to slide in does not make the page wider', async ({ page }) => {
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 640 })
+    await openDemo(page, 'transactions')
+    await page.waitForTimeout(500)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), String(width)).toBe(width)
+  }
+})
