@@ -284,7 +284,7 @@ test('IMP-36 IMP-37 a file from before is listed, and can be opened, changed and
   await form.getByRole('button', { name: 'Delete transaction' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click()
   await expect(page.getByText('Snack was deleted.')).toBeVisible()
-  await expect(page.locator('.import-after')).toContainText('Entries1')
+  await expect(page.locator('.import-after')).toContainText('Transactions1')
   await page.getByRole('button', { name: 'Undo the import' }).click()
   await expect(page.getByRole('dialog')).toContainText('The transaction from first.csv is deleted, also if you changed it.')
   await page.getByRole('dialog').getByRole('button', { name: 'Undo the import' }).click()
