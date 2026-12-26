@@ -70,7 +70,7 @@ export const th: Record<string, string> = {
   "{list} and {last}": "{list} และ {last}",
   "{from} to {to}": "{from} ถึง {to}",
   "That is more than what is left to pay back.": "มากกว่ายอดที่ยังค้างอยู่",
-  "One account cannot hold more than this. Delete what you no longer need first.": "บัญชีนี้เก็บข้อมูลเต็มแล้ว ลบรายการที่ไม่ใช้แล้วออกก่อน แล้วลองบันทึกอีกครั้ง",
+  "You have saved as much as Money Pocker can keep. Delete what you no longer need first.": "ข้อมูลที่บันทึกไว้เต็มจำนวนที่ Money Pocker เก็บได้แล้ว ลบรายการที่ไม่ใช้ออกก่อน แล้วลองอีกครั้ง",
   "This is saved already.": "รายการนี้บันทึกไว้แล้ว",
   "No date": "ไม่กำหนดวัน",
   "Choose a date": "เลือกวันที่",
