@@ -446,3 +446,20 @@ test('WEB-39 a list that is waiting to slide in does not make the page wider', a
     expect(await page.evaluate(() => document.documentElement.scrollWidth), String(width)).toBe(width)
   }
 })
+test('WEB-40 a shared link shows what the site is', async ({ page, request }) => {
+  for (const address of ['/', '/privacy', '/terms', '/demo/goals']) {
+    await page.goto(`${address}?next=%2Fgoals`)
+    const read = (name: string) => page.locator(`head meta[property="${name}"], head meta[name="${name}"]`).getAttribute('content')
+    expect(await page.locator('head link[rel=canonical]').getAttribute('href'), address).toBe(`https://money-pocker.vercel.app${address === '/' ? '' : address}`)
+    for (const name of ['og:title', 'og:description', 'og:image:alt']) expect(await read(name), `${address} ${name}`).toBeTruthy()
+    expect([await read('og:image:width'), await read('og:image:height'), await read('twitter:card')]).toEqual(['1200', '630', 'summary_large_image'])
+    const picture = await request.get(new URL((await read('og:image'))!).pathname)
+    expect([picture.status(), picture.headers()['content-type']]).toEqual([200, 'image/png'])
+  }
+})
+test('WEB-41 the address of a file that is not there says so', async ({ request }) => {
+  const robots = await request.get('/robots.txt')
+  expect(robots.status()).toBe(200)
+  expect(await robots.text()).toContain('Disallow: /auth/')
+  for (const address of ['/favicon.ico', '/sitemap.xml', '/wp-login.php']) expect((await request.get(address, { maxRedirects: 0 })).status(), address).toBe(404)
+})

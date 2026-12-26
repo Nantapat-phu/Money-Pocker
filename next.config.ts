@@ -34,6 +34,8 @@ const config: NextConfig = {
   experimental: { globalNotFound: true, authInterrupts: true, agentUpgrade: false, staleTimes: { static: 3600 }, serverActions: { bodySizeLimit: '4mb' } },
   turbopack: { rules: { '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' } } },
   redirects: async () => [{ source: '/demo', destination: '/demo/overview', permanent: false }],
+  // a file that is not there, such as /favicon.ico, is not a page that asks to sign in
+  rewrites: async () => ({ beforeFiles: [], afterFiles: [{ source: '/:file([^/]+\\.[^/]+)', destination: '/not/found' }], fallback: [] }),
   headers: async () => [{ source: '/:path*', headers }],
 }
 
