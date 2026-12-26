@@ -462,4 +462,6 @@ test('WEB-41 the address of a file that is not there says so', async ({ request 
   expect(robots.status()).toBe(200)
   expect(await robots.text()).toContain('Disallow: /auth/')
   for (const address of ['/favicon.ico', '/sitemap.xml', '/wp-login.php']) expect((await request.get(address, { maxRedirects: 0 })).status(), address).toBe(404)
+  // the way Vercel asks for the data of a page
+  expect((await request.get('/goals.rsc', { maxRedirects: 0 })).status()).not.toBe(404)
 })
