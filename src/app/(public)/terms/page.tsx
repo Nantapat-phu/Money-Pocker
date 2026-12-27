@@ -22,13 +22,13 @@ export default function TermsPage() {
       <h2>Keep a copy of what matters</h2>
       <p>The site is a small project and comes as it is. It can be slow, closed for a while or lose something, and a reminder can be late or never arrive. Use Export now and then to keep your own copy. As far as the law allows, the person who runs the site is not responsible for losses that come from using it.</p>
       <h2>Leaving</h2>
-      <p>You can delete your account at any time in Profile. Everything of yours is removed at once. If the site has to close, it will say so here first, so that you have time to export.</p>
+      <p>You can delete your account at any time in Profile. Everything of yours is removed from the site at once, and from its safety copies within 30 days. If the site has to close, it will say so here first, so that you have time to export.</p>
       <h2>When something big changes</h2>
       <p>You will see a notice on the site at least 7 days before it counts.</p>
       <h2>Questions</h2>
       <p>Open Feedback in the profile menu. It goes to the person who runs the site.</p>
       <h2>Changes</h2>
-      <p>If these terms change, this page changes too, and so does its date: 24 December 2026. Thai law applies.</p>
+      <p>If these terms change, this page changes too, and so does its date: 3 January 2027. Thai law applies.</p>
     </AboutPage>
   )
 }
