@@ -1596,4 +1596,5 @@ export const th: Record<string, string> = {
   "Every month": "ทุกเดือน",
   "Every month, paid from {account}.": "จ่ายทุกเดือนจาก{account}",
   "You removed {name}, so this starts on {account}.": "คุณลบ {name} ไปแล้ว ตรงนี้เลยเลือก {account} ให้ก่อน",
+  "The person who runs the site keeps safety copies of the database, only to repair it. When you delete your account, your data is gone from them within 30 days.": "ผู้ดูแลเว็บจะเก็บสำเนาฐานข้อมูลไว้เผื่อต้องกู้เว็บเท่านั้น ถ้าคุณลบบัญชี ข้อมูลของคุณจะหายจากสำเนาภายใน 30 วัน",
 }
