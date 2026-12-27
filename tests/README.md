@@ -5,8 +5,8 @@ Each test carries the ID of its case, such as `LED-01`. The cases are in [`docs/
 | Command | Folder | What it checks | What it needs |
 |---|---|---|---|
 | `npm test` | [`unit`](unit) | Calculations, commands, emails, files | Node.js |
-| `npm run test:db` | [`db`](db) | Row level security and the database functions | PostgreSQL 16 |
-| `npm run test:e2e` | [`e2e`](e2e) | The built site in a browser, on computer, tablet and phone sizes, in both languages, with accessibility checks | PostgreSQL 16 and [PostgREST](https://postgrest.org) |
+| `npm run test:db` | [`db`](db) | Row level security and the database functions | PostgreSQL 16 or 17 |
+| `npm run test:e2e` | [`e2e`](e2e) | The built site in a browser, on computer, tablet and phone sizes, in both languages, with accessibility checks | PostgreSQL 16 or 17, and [PostgREST](https://postgrest.org) |
 | `python -m pytest tests/py` | [`py`](py) | The forecast model and its endpoint | Python 3.13, `pip install -r requirements.txt pytest` |
 | `npm run types`, `npm run lint` | | Types and style | Node.js |
 
