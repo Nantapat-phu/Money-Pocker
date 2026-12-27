@@ -1,9 +1,10 @@
 #!/bin/bash
 # Keeps backups on a Mac. Double-click it once: it asks where the database is, makes the first backup and plans the next ones.
-# The Mac then runs it with "plan" at every sign-in and every noon. It backs up once a week and deletes what is older than 21 days.
+# The Mac then runs it with "plan" at every sign-in and every noon. It backs up once a week and deletes what is older than 14 days.
 set -euo pipefail
 umask 077
-export PATH="/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH"
+here=$(cd "$(dirname "$0")" && pwd)
+. "$here/connect.sh"
 
 home="$HOME/Money Pocker Backups"
 tool="$home/.tool"
@@ -14,17 +15,17 @@ day() { date -v-"$1"d +%F; }
 newest() { ls "$home" | grep '^20.*[0-9]$' | tail -1; }
 
 back_up() {
-  export PGSSLMODE=${PGSSLMODE:-require} PGCONNECT_TIMEOUT=20
   PGPASSWORD=$(security find-generic-password -s "$key" -w)
   export PGPASSWORD
   DATABASE_URL=$(cat "$tool/address") "$tool/dump.sh" "$home/$(date '+%F %H.%M.%S')"
 }
 
 if [ "${1:-}" = plan ]; then
-  # the Privacy page promises 30 days, so old copies go first, also when the backup itself fails
+  # The Privacy page promises 30 days. Old copies go first, also when the backup itself fails, and early,
+  # because nothing is deleted while the Mac is off.
   for copy in "$home"/20*; do
     name=$(basename "$copy")
-    if [[ -e $copy && ${name:0:10} < $(day 21) ]]; then rm -rf "$copy"; fi
+    if [[ -e $copy && ${name:0:10} < $(day 14) ]]; then rm -rf "$copy"; fi
   done
   last=$(newest || true)
   if [[ ${last:0:10} > $(day 7) ]]; then exit; fi
@@ -36,14 +37,9 @@ if [ "${1:-}" = plan ]; then
   exit 1
 fi
 
-if ! command -v pg_dump > /dev/null; then
-  echo 'Install Postgres.app first: https://postgresapp.com/downloads.html'
-  exit 1
-fi
 mkdir -p "$tool" "$(dirname "$plan")"
 tmutil addexclusion "$home" # Time Machine would keep the copies for longer than promised
-here=$(cd "$(dirname "$0")" && pwd)
-if [ "$here" != "$tool" ]; then cp "$here/dump.sh" "$here/mac.command" "$tool/"; fi
+if [ "$here" != "$tool" ]; then cp "$here"/{connect.sh,dump.sh,mac.command,prod-ca-2021.crt} "$tool/"; fi
 chmod 700 "$tool"/*.*
 
 echo 'In Supabase, press Connect at the top, choose Session pooler and copy the line that starts with postgresql://'

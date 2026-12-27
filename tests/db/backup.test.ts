@@ -9,7 +9,7 @@ import { addressOf, createDatabase, DATABASE, emptyDatabase } from './setup'
 const folder = mkdtempSync(`${tmpdir()}/backup-`)
 const COPY = 'money_pocker_copy'
 const script = (name: 'dump' | 'restore', database: string, to: string) =>
-  spawnSync(`supabase/backup/${name}.sh`, [to], { env: { ...process.env, DATABASE_URL: database }, encoding: 'utf8' })
+  spawnSync(`supabase/backup/${name}.sh`, [to], { env: { ...process.env, DATABASE_URL: database, PGSSLMODE: 'disable' }, encoding: 'utf8' })
 
 beforeAll(async () => {
   // Supabase keeps this list by itself
@@ -66,14 +66,23 @@ test('DBS-14 a backup that is not whole, and a database that is in use, are left
 
   await newUser()
   expect(script('dump', DATABASE, `${folder}/cut`).status).toBe(0)
+  expect(script('dump', DATABASE, `${folder}/cut`).stderr).toContain('already there')
   const file = `${folder}/cut/data.sql.gz`
   const whole = readFileSync(file)
   await emptyDatabase(COPY)
+  const isRefused = async (reason: string) => {
+    expect(script('restore', addressOf(COPY), `${folder}/cut`)).toMatchObject({ status: expect.not.toBeOneOf([0]), stderr: expect.stringContaining(reason) })
+    await inCopy(async (ask) => expect(await ask(`select from pg_tables where schemaname in ('public', 'private')`)).toHaveLength(0))
+  }
   writeFileSync(file, whole.subarray(0, whole.length / 2))
-  expect(script('restore', addressOf(COPY), `${folder}/cut`).status).not.toBe(0)
-  await inCopy(async (ask) => expect(await ask(`select from pg_tables where schemaname in ('public', 'private')`)).toHaveLength(0))
-
+  await isRefused('unexpected end of file')
   writeFileSync(file, whole)
+  const rows = readFileSync(`${folder}/cut/rows.txt`, 'utf8')
+  writeFileSync(`${folder}/cut/rows.txt`, rows.replace(/(public\.profiles )(\d+)/, (_, name, n) => name + (Number(n) + 1)))
+  await isRefused('public.profiles does not have')
+  writeFileSync(`${folder}/cut/rows.txt`, rows)
+  expect(script('restore', addressOf('nobody_has_this'), `${folder}/cut`).stderr).not.toContain('in use')
+
   await createDatabase(COPY)
   expect(script('restore', addressOf(COPY), `${folder}/cut`)).toMatchObject({ status: 1, stderr: expect.stringContaining('in use') })
 })
@@ -111,12 +120,12 @@ test('DBS-15 a Mac makes a copy once a week and keeps none for longer than promi
   expect(copies()).toEqual(['2027-01-04'])
   mac(7, ['plan'])
   expect(copies()).toEqual(['2027-01-04', '2027-01-11'])
-  mac(22, ['plan'])
-  expect(copies()).toEqual(['2027-01-11', '2027-01-26'])
+  mac(15, ['plan'])
+  expect(copies()).toEqual(['2027-01-11', '2027-01-19'])
   expect(existsSync(`${home}/messages`)).toBe(false)
   rmSync(`${backups}/.tool/address`)
   writeFileSync(`${backups}/.tool/address`, `${addressOf('nobody_has_this')}\n`)
-  expect(mac(36, ['plan']).status).toBe(1)
-  expect(copies()).toEqual(['2027-01-26'])
+  expect(mac(30, ['plan']).status).toBe(1)
+  expect(copies()).toEqual([])
   expect(readFileSync(`${home}/messages`, 'utf8')).toContain('no backup for more than a week')
 })
