@@ -32,4 +32,18 @@ There are 19 tables for the user's data. The ones not in the picture hold payday
 - **Pressing twice saves once.** Each save carries its own number, and a number that was used before is not saved again.
 - **The schedule has a secret of its own**, and the endpoints it calls refuse anybody without it.
 
+## Backups
+
+The free plan of Supabase makes none, so a Mac does: every table and the list of users, once a week. A copy holds what everybody has logged, so it never goes into this repository or a cloud folder, and it is deleted after 21 days. The site promises 30.
+
+**To set it up**, install [Postgres.app](https://postgresapp.com/downloads.html) and double-click [`mac.command`](backup/mac.command). It asks for the address of the database, puts the password into the Keychain, and makes the first backup. After that the Mac makes one by itself each week and says so when it can't.
+
+**To bring a backup back:**
+
+1. Make a new Supabase project in the same region and copy its *Session pooler* address from *Connect*. Do not link it to GitHub yet.
+2. Run `DATABASE_URL='<that address>' supabase/backup/restore.sh '<folder of the backup>'`. It builds the tables with the migrations, adds the rows and counts them. A database that is in use is refused.
+3. Turn on Google under *Authentication*, with the same client as before, and give the site the address and keys of the new project.
+
+Everybody then signs in again and finds what they had on the day of the backup. Anybody who deleted their account after that day is in it too, and has to be deleted again. Profile photos are files and are not in a backup.
+
 [`tests/db`](../tests/db) runs all of this against a real PostgreSQL, also as a second user who tries to read the first one's rows.
