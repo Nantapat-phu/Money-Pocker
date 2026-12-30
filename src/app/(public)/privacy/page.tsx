@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       <h2>The e-mails</h2>
       <p>Reminders, summaries and alerts come from the Gmail account of the site, to the address you sign in with. They hold the amounts they are about. In Settings you choose which ones you want, or none. A backup file comes only after you turn it on.</p>
       <h2>How to delete it</h2>
-      <p>Open Profile and choose Delete account. Your profile, photo, accounts and every transaction are removed at once and cannot be brought back. You can download a copy first. Feedback that was e-mailed before stays in the mailbox of the site.</p>
+      <p>Open Profile and choose Delete account. Your profile, photo, accounts and every transaction are removed at once and cannot be brought back. You can download a copy first. Safety copies of the database, kept only to repair the site, are deleted within 30 days. Until then your data can still be in one. Feedback that was e-mailed before stays in the mailbox of the site.</p>
       <h2>The demo</h2>
       <p>Watch demo uses made-up data in your own browser. Nothing you do there is sent or kept. Only a message you send with Feedback reaches us, with the same details as above and without your name.</p>
       <h2>The rules</h2>
